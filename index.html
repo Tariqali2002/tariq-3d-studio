@@ -55,7 +55,7 @@
       --champagne-glow: rgba(230, 199, 156, 0.35);
       --glass-surface: rgba(255, 255, 255, 0.03);
       --glass-border: rgba(255, 255, 255, 0.08);
-      --glass-border-hover: rgba(230, 199, 156, 0.4);
+      --glass-border-hover: rgba(230, 199, 156, 0.42);
       --text-primary: #f5f3ef;
       --text-muted: #9a968e;
       --text-subtle: #5e5b54;
@@ -75,33 +75,43 @@
       max-width: 100vw;
     }
 
-    /* All-Screen Fluid Typography & Safe Containers */
+    /* Fluid Typography Across Mobile (320px) to 4K Desktop (2560px) */
     .fluid-hero-title {
-      font-size: clamp(2.15rem, 5.2vw, 4.15rem);
-      line-height: 1.05;
-      letter-spacing: -0.02em;
-    }
-
-    .fluid-page-title {
-      font-size: clamp(2.1rem, 4.5vw, 3.75rem);
+      font-size: clamp(2rem, 5vw, 4.1rem);
       line-height: 1.08;
       letter-spacing: -0.02em;
     }
 
+    .fluid-page-title {
+      font-size: clamp(2rem, 4.4vw, 3.7rem);
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+    }
+
     .fluid-section-title {
-      font-size: clamp(1.75rem, 3.2vw, 2.5rem);
-      line-height: 1.15;
+      font-size: clamp(1.65rem, 3.1vw, 2.45rem);
+      line-height: 1.16;
+    }
+
+    /* Generous Top Clearance So Fixed Header Never Overlaps Headings */
+    .main-content-shell {
+      padding-top: 5.5rem;
+    }
+    @media (min-width: 640px) {
+      .main-content-shell {
+        padding-top: 6.75rem;
+      }
+    }
+    @media (min-width: 1280px) {
+      .main-content-shell {
+        padding-top: 7.25rem;
+      }
     }
 
     /* Custom Scrollbar */
     ::-webkit-scrollbar {
       width: 6px;
       height: 6px;
-    }
-
-    /* Custom Scrollbar */
-    ::-webkit-scrollbar {
-      width: 6px;
     }
     ::-webkit-scrollbar-track {
       background: #060608;
@@ -172,10 +182,10 @@
     }
 
     .glass-pill {
-      background: rgba(13, 13, 18, 0.75);
+      background: rgba(13, 13, 18, 0.86);
       backdrop-filter: blur(22px) saturate(140%);
       -webkit-backdrop-filter: blur(22px) saturate(140%);
-      border: 1px solid rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.1);
       box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
     }
 
@@ -316,42 +326,46 @@
       transition: opacity 0.3s ease;
     }
 
-    /* 7-Page SPA Router Transitions */
+    /* 7-Page SPA Router — Always Visible When Active (Zero Blank-Page Bugs) */
     .page-section {
       display: none;
-      opacity: 0;
-      transform: translateY(20px);
-      transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1), transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+      opacity: 1;
+      transform: none;
     }
 
     .page-section.active {
       display: block;
-    }
-
-    .page-section.visible {
       opacity: 1;
-      transform: translateY(0);
+      transform: none;
+      animation: pageFadeIn 0.32s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    /* Staggered IntersectionObserver Reveal */
-    .reveal-up {
-      opacity: 0;
-      transform: translateY(28px);
-      transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    @keyframes pageFadeIn {
+      from {
+        opacity: 0.15;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
     }
 
+    /* Guaranteed Visible Content Blocks (Never Stuck at opacity: 0) */
+    .reveal-up,
     .reveal-up.in-view {
-      opacity: 1;
-      transform: translateY(0);
+      opacity: 1 !important;
+      transform: none !important;
     }
 
     /* Architectural Preloader Curtain */
     #preloader-curtain {
-      transition: transform 0.85s cubic-bezier(0.77, 0, 0.175, 1), opacity 0.6s ease;
+      transition: transform 0.7s cubic-bezier(0.77, 0, 0.175, 1), opacity 0.45s ease;
     }
 
     #preloader-curtain.curtain-up {
       transform: translateY(-100%);
+      opacity: 0;
       pointer-events: none;
     }
 
@@ -382,14 +396,14 @@
   <!-- Architectural Preloader Curtain -->
   <div id="preloader-curtain" class="fixed inset-0 z-[100] bg-obsidian flex flex-col items-center justify-center px-6">
     <div class="w-full max-w-md space-y-5">
-      <div class="flex items-center justify-between font-mono text-xs tracking-[0.22em] text-champagne uppercase">
+      <div class="flex items-center justify-between font-mono text-xs tracking-[0.2em] text-champagne uppercase">
         <span>TARIQ ALI // SYSTEM BOOT</span>
         <span id="preloader-counter">00%</span>
       </div>
       <div class="w-full h-[2px] bg-white/10 rounded-full overflow-hidden">
         <div id="preloader-bar" class="h-full w-0 bg-champagne shadow-[0_0_16px_#e6c79c] transition-all duration-100"></div>
       </div>
-      <div class="flex items-center justify-between font-mono text-[10px] tracking-[0.18em] text-muted uppercase">
+      <div class="flex items-center justify-between font-mono text-[10px] tracking-[0.16em] text-muted uppercase">
         <span>FLUTTER • REACT • .NET 8 • PYTHON • WEBGL</span>
         <span>LUCKNOW, IN</span>
       </div>
@@ -411,83 +425,83 @@
   </div>
   <div id="cursor-dot" class="hidden md:block"></div>
 
-  <!-- Floating Frosted Header Navigation -->
-  <header class="fixed top-0 left-0 right-0 z-50 px-3 sm:px-6 lg:px-10 pt-3 sm:pt-4">
-    <nav class="max-w-7xl mx-auto glass-pill rounded-2xl px-3.5 sm:px-6 py-2.5 sm:py-3 flex items-center justify-between gap-2 sm:gap-3">
+  <!-- Compact, Single-Row Floating Header Navigation -->
+  <header class="fixed top-0 left-0 right-0 z-50 px-3 sm:px-6 lg:px-10 pt-2.5 sm:pt-3.5">
+    <nav class="max-w-7xl mx-auto glass-pill rounded-2xl px-3 sm:px-5 py-2 sm:py-2.5 flex items-center justify-between gap-2">
       <!-- Brand Identity -->
-      <a href="#home" data-route="home" data-cursor-label="HOME" class="route-link magnetic-btn flex items-center gap-2.5 sm:gap-3 shrink-0">
-        <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-champagne/10 border border-champagne/40 flex items-center justify-center shadow-inner">
-          <div class="w-3.5 h-3.5 sm:w-4 sm:h-4 rounded-full border border-champagne shadow-[0_0_12px_rgba(230,199,156,0.85)]"></div>
+      <a href="#home" data-route="home" data-cursor-label="HOME" class="route-link magnetic-btn flex items-center gap-2 sm:gap-2.5 shrink-0 min-w-0">
+        <div class="w-8 h-8 rounded-xl bg-champagne/10 border border-champagne/40 flex items-center justify-center shrink-0">
+          <div class="w-3.5 h-3.5 rounded-full border border-champagne shadow-[0_0_10px_rgba(230,199,156,0.8)]"></div>
         </div>
-        <div>
-          <span class="font-display font-semibold tracking-wide text-base sm:text-xl text-ivory block leading-none">TARIQ <span class="text-champagne italic">ALI</span></span>
-          <span class="font-mono text-[8px] tracking-[0.18em] text-muted uppercase block mt-0.5">FULL-STACK &amp; MOBILE ARCHITECT</span>
+        <div class="leading-tight truncate">
+          <span class="font-display font-semibold tracking-wide text-sm sm:text-lg text-ivory block whitespace-nowrap">TARIQ <span class="text-champagne italic">ALI</span></span>
+          <span class="font-mono text-[8px] tracking-[0.14em] text-muted uppercase hidden sm:block whitespace-nowrap">FULL-STACK &amp; MOBILE ARCHITECT</span>
         </div>
       </a>
 
       <!-- Desktop 7-Page Navigation with Active Glowing Pill -->
-      <div class="hidden xl:flex items-center gap-1 bg-obsidian/70 p-1 rounded-xl border border-white/10">
-        <button data-route="home" data-cursor-label="01" class="nav-pill magnetic-btn px-3 py-1.5 rounded-lg text-[11px] font-medium tracking-wide transition-all bg-champagne/15 text-champagne border border-champagne/35 shadow-[0_0_16px_rgba(230,199,156,0.2)]">01. Home</button>
-        <button data-route="work" data-cursor-label="SYSTEMS" class="nav-pill magnetic-btn px-3 py-1.5 rounded-lg text-[11px] font-medium tracking-wide transition-all text-muted hover:text-ivory">02. Systems</button>
-        <button data-route="services" data-cursor-label="PRICING" class="nav-pill magnetic-btn px-3 py-1.5 rounded-lg text-[11px] font-medium tracking-wide transition-all text-muted hover:text-ivory">03. Rates &amp; Pricing</button>
-        <button data-route="lab" data-cursor-label="3D LAB" class="nav-pill magnetic-btn px-3 py-1.5 rounded-lg text-[11px] font-medium tracking-wide transition-all text-muted hover:text-ivory">04. 3D Lab</button>
-        <button data-route="process" data-cursor-label="PROCESS" class="nav-pill magnetic-btn px-3 py-1.5 rounded-lg text-[11px] font-medium tracking-wide transition-all text-muted hover:text-ivory">05. Process</button>
-        <button data-route="about" data-cursor-label="PROFILE" class="nav-pill magnetic-btn px-3 py-1.5 rounded-lg text-[11px] font-medium tracking-wide transition-all text-muted hover:text-ivory">06. Profile</button>
-        <button data-route="contact" data-cursor-label="QUOTE" class="nav-pill magnetic-btn px-3 py-1.5 rounded-lg text-[11px] font-medium tracking-wide transition-all text-muted hover:text-ivory">07. Quotation</button>
+      <div class="hidden xl:flex items-center gap-0.5 bg-obsidian/75 p-1 rounded-xl border border-white/10">
+        <button type="button" data-route="home" data-cursor-label="01" class="nav-pill magnetic-btn px-2.5 py-1.5 rounded-lg text-[11px] font-medium whitespace-nowrap transition-all bg-champagne/15 text-champagne border border-champagne/35">01. Home</button>
+        <button type="button" data-route="work" data-cursor-label="SYSTEMS" class="nav-pill magnetic-btn px-2.5 py-1.5 rounded-lg text-[11px] font-medium whitespace-nowrap transition-all text-muted hover:text-ivory">02. Systems</button>
+        <button type="button" data-route="services" data-cursor-label="PRICING" class="nav-pill magnetic-btn px-2.5 py-1.5 rounded-lg text-[11px] font-medium whitespace-nowrap transition-all text-muted hover:text-ivory">03. Rates &amp; Pricing</button>
+        <button type="button" data-route="lab" data-cursor-label="3D LAB" class="nav-pill magnetic-btn px-2.5 py-1.5 rounded-lg text-[11px] font-medium whitespace-nowrap transition-all text-muted hover:text-ivory">04. 3D Lab</button>
+        <button type="button" data-route="process" data-cursor-label="PROCESS" class="nav-pill magnetic-btn px-2.5 py-1.5 rounded-lg text-[11px] font-medium whitespace-nowrap transition-all text-muted hover:text-ivory">05. Process</button>
+        <button type="button" data-route="about" data-cursor-label="PROFILE" class="nav-pill magnetic-btn px-2.5 py-1.5 rounded-lg text-[11px] font-medium whitespace-nowrap transition-all text-muted hover:text-ivory">06. Profile</button>
+        <button type="button" data-route="contact" data-cursor-label="QUOTE" class="nav-pill magnetic-btn px-2.5 py-1.5 rounded-lg text-[11px] font-medium whitespace-nowrap transition-all text-muted hover:text-ivory">07. Quotation</button>
       </div>
 
-      <!-- Right Controls: Live Currency Switcher (INR/USD) + Cursor Mode Toggle + Quote CTA + Mobile Toggle -->
-      <div class="flex items-center gap-1.5 sm:gap-2.5">
-        <button id="currency-toggle-btn" onclick="toggleCurrency()" data-cursor-label="CURRENCY" class="magnetic-btn flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl btn-frosted font-mono text-[10px] tracking-[0.14em] text-champagne uppercase" title="Switch Currency (INR / USD)">
-          <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+      <!-- Right Controls: Single-Row Compact Controls -->
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <button type="button" id="currency-toggle-btn" onclick="toggleCurrency()" data-cursor-label="CURRENCY" class="magnetic-btn flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl btn-frosted font-mono text-[10px] tracking-wider text-champagne uppercase whitespace-nowrap" title="Switch Currency (INR / USD)">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 shrink-0"></span>
           <span id="currency-label">₹ INR</span>
         </button>
 
-        <button id="cursor-mode-toggle" data-cursor-label="MODE" class="magnetic-btn hidden lg:flex items-center gap-2 px-3 py-1.5 rounded-xl btn-frosted font-mono text-[10px] tracking-[0.15em] text-champagne uppercase">
-          <span class="w-1.5 h-1.5 rounded-full bg-champagne animate-pulse"></span>
+        <button type="button" id="cursor-mode-toggle" data-cursor-label="MODE" class="magnetic-btn hidden 2xl:flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl btn-frosted font-mono text-[10px] tracking-wider text-champagne uppercase whitespace-nowrap">
+          <span class="w-1.5 h-1.5 rounded-full bg-champagne"></span>
           <span id="cursor-mode-label">CURSOR: MAGNETIC</span>
         </button>
 
-        <button data-route="contact" data-cursor-label="QUOTE" class="route-link magnetic-btn hidden sm:inline-flex items-center gap-2 px-3.5 sm:px-4 py-2 rounded-xl btn-gold text-xs tracking-wide">
+        <button type="button" data-route="contact" data-cursor-label="QUOTE" class="route-link magnetic-btn hidden md:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl btn-gold text-xs whitespace-nowrap">
           <span>Get Quote</span>
           <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
         </button>
 
-        <button id="mobile-menu-btn" aria-label="Toggle Menu" class="xl:hidden p-2 sm:p-2.5 rounded-xl btn-frosted text-champagne">
+        <button type="button" id="mobile-menu-btn" aria-label="Toggle Menu" class="xl:hidden p-2 rounded-xl btn-frosted text-champagne shrink-0">
           <svg id="icon-hamburger" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h10"/></svg>
           <svg id="icon-close" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
         </button>
       </div>
     </nav>
 
-    <!-- Mobile & Tablet Navigation Drawer -->
-    <div id="mobile-nav-drawer" class="hidden xl:hidden max-w-7xl mx-auto mt-2 glass-card rounded-2xl p-3.5 sm:p-4">
+    <!-- Clean Mobile & Tablet Navigation Drawer -->
+    <div id="mobile-nav-drawer" class="hidden xl:hidden max-w-7xl mx-auto mt-2 glass-card rounded-2xl p-3 sm:p-4">
       <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
-        <button data-route="home" class="mobile-pill text-left px-3.5 py-2.5 rounded-xl text-xs font-medium bg-champagne/15 text-champagne border border-champagne/35">01. Home</button>
-        <button data-route="work" class="mobile-pill text-left px-3.5 py-2.5 rounded-xl text-xs font-medium text-ivory hover:bg-white/5">02. Systems (07)</button>
-        <button data-route="services" class="mobile-pill text-left px-3.5 py-2.5 rounded-xl text-xs font-medium text-ivory hover:bg-white/5">03. Rates &amp; Pricing</button>
-        <button data-route="lab" class="mobile-pill text-left px-3.5 py-2.5 rounded-xl text-xs font-medium text-ivory hover:bg-white/5">04. 3D Lab</button>
-        <button data-route="process" class="mobile-pill text-left px-3.5 py-2.5 rounded-xl text-xs font-medium text-ivory hover:bg-white/5">05. Process</button>
-        <button data-route="about" class="mobile-pill text-left px-3.5 py-2.5 rounded-xl text-xs font-medium text-ivory hover:bg-white/5">06. Profile</button>
-        <button data-route="contact" class="mobile-pill text-left px-3.5 py-2.5 rounded-xl text-xs font-medium text-ivory hover:bg-white/5">07. Quotation</button>
-        <button data-route="contact" class="mobile-pill text-center px-3.5 py-2.5 rounded-xl text-xs font-semibold btn-gold">Instant Quote</button>
+        <button type="button" data-route="home" class="mobile-pill text-left px-3 py-2.5 rounded-xl text-xs font-medium bg-champagne/15 text-champagne border border-champagne/35">01. Home</button>
+        <button type="button" data-route="work" class="mobile-pill text-left px-3 py-2.5 rounded-xl text-xs font-medium text-ivory hover:bg-white/5">02. Systems (07)</button>
+        <button type="button" data-route="services" class="mobile-pill text-left px-3 py-2.5 rounded-xl text-xs font-medium text-ivory hover:bg-white/5">03. Rates &amp; Pricing</button>
+        <button type="button" data-route="lab" class="mobile-pill text-left px-3 py-2.5 rounded-xl text-xs font-medium text-ivory hover:bg-white/5">04. 3D Lab</button>
+        <button type="button" data-route="process" class="mobile-pill text-left px-3 py-2.5 rounded-xl text-xs font-medium text-ivory hover:bg-white/5">05. Process</button>
+        <button type="button" data-route="about" class="mobile-pill text-left px-3 py-2.5 rounded-xl text-xs font-medium text-ivory hover:bg-white/5">06. Profile</button>
+        <button type="button" data-route="contact" class="mobile-pill text-left px-3 py-2.5 rounded-xl text-xs font-medium text-ivory hover:bg-white/5">07. Quotation</button>
+        <button type="button" data-route="contact" class="mobile-pill text-center px-3 py-2.5 rounded-xl text-xs font-semibold btn-gold">Instant Quote</button>
       </div>
     </div>
   </header>
 
   <!-- Main 7-Page SPA Container -->
-  <main class="relative z-20 pt-22 sm:pt-28 pb-16 px-3.5 sm:px-6 lg:px-10 max-w-7xl mx-auto">
+  <main class="main-content-shell relative z-20 pb-16 px-3.5 sm:px-6 lg:px-10 max-w-7xl mx-auto">
 
     <!-- =================================================================== -->
     <!-- PAGE 01: HOME (#home)                                               -->
     <!-- =================================================================== -->
-    <section id="page-home" class="page-section active visible space-y-14 sm:space-y-24">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center min-h-[74vh]">
+    <section id="page-home" class="page-section active space-y-14 sm:space-y-20">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
         <!-- Editorial Hero Copy -->
-        <div class="lg:col-span-6 space-y-5 sm:space-y-6 reveal-up in-view">
-          <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full glass-pill">
-            <span class="w-1.5 h-1.5 rounded-full bg-champagne shadow-[0_0_8px_#e6c79c]"></span>
-            <span class="font-mono text-[9px] sm:text-[10px] tracking-[0.16em] text-champagne uppercase">LUCKNOW, IN • SOLO FULL-STACK &amp; MOBILE DEVELOPER</span>
+        <div class="lg:col-span-6 space-y-5">
+          <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full glass-pill max-w-full">
+            <span class="w-1.5 h-1.5 rounded-full bg-champagne shrink-0"></span>
+            <span class="font-mono text-[9px] sm:text-[10px] tracking-[0.14em] text-champagne uppercase truncate">INDIRA NAGAR, LUCKNOW • SOLO FULL-STACK DEVELOPER</span>
           </div>
 
           <h1 class="font-display font-normal fluid-hero-title text-ivory">
@@ -500,12 +514,12 @@
 
           <!-- Dual CTAs -->
           <div class="flex flex-wrap items-center gap-3 pt-1">
-            <button data-route="work" data-cursor-label="EXPLORE" class="route-link magnetic-btn px-5 sm:px-6 py-3 sm:py-3.5 rounded-2xl btn-gold text-xs sm:text-sm tracking-wide flex items-center gap-2">
+            <button type="button" data-route="work" data-cursor-label="EXPLORE" class="route-link magnetic-btn px-5 py-3 rounded-2xl btn-gold text-xs sm:text-sm tracking-wide flex items-center gap-2">
               <span>Explore 07 Systems</span>
               <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
             </button>
 
-            <button data-route="services" data-cursor-label="PRICING" class="route-link magnetic-btn px-5 sm:px-6 py-3 sm:py-3.5 rounded-2xl btn-frosted text-xs sm:text-sm font-medium tracking-wide flex items-center gap-2">
+            <button type="button" data-route="services" data-cursor-label="PRICING" class="route-link magnetic-btn px-5 py-3 rounded-2xl btn-frosted text-xs sm:text-sm font-medium tracking-wide flex items-center gap-2">
               <span class="text-champagne font-mono">₹ / $</span>
               <span>View Transparent Rates</span>
             </button>
@@ -516,7 +530,7 @@
             <div class="glass-card rounded-2xl p-4 flex items-start gap-3.5" data-cursor-label="MOBILE">
               <div class="w-9 h-9 rounded-xl bg-champagne/10 border border-champagne/30 flex items-center justify-center shrink-0 text-champagne font-mono text-xs font-semibold">01</div>
               <div>
-                <h3 class="font-mono text-[10px] tracking-[0.15em] text-ivory uppercase font-semibold">Flutter ERP, POS &amp; WebRTC</h3>
+                <h3 class="font-mono text-[10px] tracking-[0.14em] text-ivory uppercase font-semibold">Flutter ERP, POS &amp; WebRTC</h3>
                 <p class="text-xs text-muted mt-1">Jewellery ERP, Barcode POS &amp; Udhaar wallet, LiveKit calls &amp; Hive offline sync.</p>
               </div>
             </div>
@@ -524,7 +538,7 @@
             <div class="glass-card rounded-2xl p-4 flex items-start gap-3.5" data-cursor-label="BACKEND">
               <div class="w-9 h-9 rounded-xl bg-champagne/10 border border-champagne/30 flex items-center justify-center shrink-0 text-champagne font-mono text-xs font-semibold">02</div>
               <div>
-                <h3 class="font-mono text-[10px] tracking-[0.15em] text-ivory uppercase font-semibold">.NET 8, Python RAG &amp; Web</h3>
+                <h3 class="font-mono text-[10px] tracking-[0.14em] text-ivory uppercase font-semibold">.NET 8, Python RAG &amp; Web</h3>
                 <p class="text-xs text-muted mt-1">Enterprise RAG engines, MS SQL indexing, Razorpay APIs &amp; responsive business sites.</p>
               </div>
             </div>
@@ -532,19 +546,19 @@
         </div>
 
         <!-- Hero Interactive 3D WebGL Architectural-Node Core -->
-        <div class="lg:col-span-6 reveal-up in-view">
+        <div class="lg:col-span-6">
           <div class="glass-card rounded-[24px] sm:rounded-[28px] p-2.5 sm:p-4">
-            <div class="flex items-center justify-between px-2.5 py-2 border-b border-white/10 font-mono text-[9px] sm:text-[10px] tracking-[0.16em] text-muted uppercase">
-              <span class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-champagne animate-pulse"></span> SPATIAL CORE // WEBGL 60FPS</span>
+            <div class="flex items-center justify-between px-2.5 py-2 border-b border-white/10 font-mono text-[9px] sm:text-[10px] tracking-[0.14em] text-muted uppercase">
+              <span class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-champagne"></span> SPATIAL CORE // WEBGL 60FPS</span>
               <span class="px-2 py-0.5 rounded-md bg-champagne/15 border border-champagne/35 text-champagne">DRAG TO ORBIT</span>
             </div>
 
-            <div id="hero-canvas-wrap" data-cursor-label="DRAG 3D" class="relative w-full h-[300px] sm:h-[420px] lg:h-[460px] rounded-2xl overflow-hidden bg-gradient-to-b from-[#0c0c11] to-[#060608] mt-2">
+            <div id="hero-canvas-wrap" data-cursor-label="DRAG 3D" class="relative w-full h-[290px] sm:h-[400px] lg:h-[440px] rounded-2xl overflow-hidden bg-gradient-to-b from-[#0c0c11] to-[#060608] mt-2">
               <canvas id="hero-webgl-canvas" class="w-full h-full block"></canvas>
 
               <div class="absolute bottom-3 left-3 right-3 sm:bottom-4 sm:left-4 sm:right-4 glass-pill rounded-xl px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2 pointer-events-none">
                 <div>
-                  <span class="font-mono text-[8px] sm:text-[9px] tracking-[0.18em] text-champagne uppercase block">MULTI-LAYER ARCHITECTURE</span>
+                  <span class="font-mono text-[8px] sm:text-[9px] tracking-[0.16em] text-champagne uppercase block">MULTI-LAYER ARCHITECTURE</span>
                   <span class="text-[11px] sm:text-xs text-ivory/90">Flutter &amp; React • Firebase &amp; Python RAG • .NET 8 &amp; SQL</span>
                 </div>
                 <span class="font-mono text-[9px] sm:text-[10px] text-muted">26.8467° N, 80.9462° E</span>
@@ -555,46 +569,46 @@
       </div>
 
       <!-- Glassmorphic Metrics & Starting Rates Strip -->
-      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-6 reveal-up">
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-6">
         <div class="glass-card rounded-2xl sm:rounded-3xl p-4 sm:p-6" data-cursor-label="SYSTEMS">
-          <span class="font-mono text-[9px] sm:text-[10px] tracking-[0.16em] text-champagne uppercase">PRODUCTION SYSTEMS</span>
+          <span class="font-mono text-[9px] sm:text-[10px] tracking-[0.15em] text-champagne uppercase">PRODUCTION SYSTEMS</span>
           <p class="font-display font-semibold text-2xl sm:text-4xl text-ivory mt-1.5">07+ Core</p>
           <p class="text-[11px] sm:text-xs text-muted mt-1">Jewellery ERP, Retail POS, RAG AI &amp; CRMs</p>
         </div>
 
         <div class="glass-card rounded-2xl sm:rounded-3xl p-4 sm:p-6" data-cursor-label="WEB">
-          <span class="font-mono text-[9px] sm:text-[10px] tracking-[0.16em] text-champagne uppercase">STATIC &amp; BUSINESS WEB</span>
+          <span class="font-mono text-[9px] sm:text-[10px] tracking-[0.15em] text-champagne uppercase">STATIC &amp; BUSINESS WEB</span>
           <p class="font-display font-semibold text-2xl sm:text-4xl text-champagne mt-1.5" data-inr="From ₹5,000" data-usd="From $70">From ₹5,000</p>
           <p class="text-[11px] sm:text-xs text-muted mt-1">Fast 2–7 day delivery, SEO &amp; mobile ready</p>
         </div>
 
         <div class="glass-card rounded-2xl sm:rounded-3xl p-4 sm:p-6" data-cursor-label="APPS">
-          <span class="font-mono text-[9px] sm:text-[10px] tracking-[0.16em] text-champagne uppercase">MOBILE &amp; FULL-STACK</span>
+          <span class="font-mono text-[9px] sm:text-[10px] tracking-[0.15em] text-champagne uppercase">MOBILE &amp; FULL-STACK</span>
           <p class="font-display font-semibold text-2xl sm:text-4xl text-ivory mt-1.5" data-inr="From ₹45,000" data-usd="From $650">From ₹45,000</p>
           <p class="text-[11px] sm:text-xs text-muted mt-1">Flutter apps, .NET/Python APIs &amp; dashboards</p>
         </div>
 
         <div class="glass-card rounded-2xl sm:rounded-3xl p-4 sm:p-6" data-cursor-label="OWNERSHIP">
-          <span class="font-mono text-[9px] sm:text-[10px] tracking-[0.16em] text-champagne uppercase">CLIENT OWNERSHIP</span>
+          <span class="font-mono text-[9px] sm:text-[10px] tracking-[0.15em] text-champagne uppercase">CLIENT OWNERSHIP</span>
           <p class="font-display font-semibold text-2xl sm:text-4xl text-ivory mt-1.5">100%</p>
           <p class="text-[11px] sm:text-xs text-muted mt-1">Your domain, repo, cloud accounts &amp; source</p>
         </div>
       </div>
 
-      <!-- Featured Production Systems Preview with Curated Domain Visuals -->
-      <div class="space-y-6 reveal-up">
-        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+      <!-- Featured Production Systems Preview -->
+      <div class="space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
           <div>
             <span class="font-mono text-[11px] tracking-[0.2em] text-champagne uppercase">SELECTED ENGINEERING WORK</span>
             <h2 class="font-display font-normal fluid-section-title text-ivory mt-1">Featured Production <span class="text-gold-gradient italic">Systems</span></h2>
           </div>
-          <button data-route="work" data-cursor-label="EXPLORE" class="route-link font-mono text-xs tracking-[0.16em] text-champagne hover:underline uppercase text-left sm:text-right">
+          <button type="button" data-route="work" data-cursor-label="EXPLORE" class="route-link font-mono text-xs tracking-[0.15em] text-champagne hover:underline uppercase text-left sm:text-right">
             Inspect All 07 Case Studies &rarr;
           </button>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6">
-          <!-- Featured 01: Luxury Jewellery Brand CRM & ERP -->
+          <!-- Featured 01 -->
           <div onclick="openProjectModal(0)" data-cursor-label="VIEW CASE" class="glass-card rounded-3xl p-4 sm:p-5 cursor-pointer group flex flex-col justify-between">
             <div>
               <div class="project-media-frame h-44 mb-4">
@@ -603,7 +617,7 @@
                      alt="Luxury Jewellery Brand CRM and Complete ERP"
                      class="w-full h-full object-cover" />
                 <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/20 to-transparent"></div>
-                <span class="absolute top-3 left-3 px-2.5 py-1 rounded-lg glass-pill font-mono text-[9px] tracking-[0.16em] text-champagne uppercase">FLUTTER • FIREBASE ERP</span>
+                <span class="absolute top-3 left-3 px-2.5 py-1 rounded-lg glass-pill font-mono text-[9px] tracking-[0.15em] text-champagne uppercase">FLUTTER • FIREBASE ERP</span>
               </div>
               <h3 class="font-display font-semibold text-2xl text-ivory group-hover:text-champagne transition-colors">Luxury Jewellery Brand CRM &amp; Complete ERP</h3>
               <p class="text-xs text-muted mt-2 leading-relaxed">
@@ -619,7 +633,7 @@
             </div>
           </div>
 
-          <!-- Featured 02: Kirana Store POS & Udhaar Ledger -->
+          <!-- Featured 02 -->
           <div onclick="openProjectModal(1)" data-cursor-label="VIEW CASE" class="glass-card rounded-3xl p-4 sm:p-5 cursor-pointer group flex flex-col justify-between">
             <div>
               <div class="project-media-frame h-44 mb-4">
@@ -628,7 +642,7 @@
                      alt="Kirana Store POS and Udhaar Ledger Mobile App"
                      class="w-full h-full object-cover" />
                 <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/20 to-transparent"></div>
-                <span class="absolute top-3 left-3 px-2.5 py-1 rounded-lg glass-pill font-mono text-[9px] tracking-[0.16em] text-champagne uppercase">FLUTTER • BARCODE POS</span>
+                <span class="absolute top-3 left-3 px-2.5 py-1 rounded-lg glass-pill font-mono text-[9px] tracking-[0.15em] text-champagne uppercase">FLUTTER • BARCODE POS</span>
               </div>
               <h3 class="font-display font-semibold text-2xl text-ivory group-hover:text-champagne transition-colors">Kirana Store POS &amp; Udhaar Ledger</h3>
               <p class="text-xs text-muted mt-2 leading-relaxed">
@@ -644,7 +658,7 @@
             </div>
           </div>
 
-          <!-- Featured 03: Enterprise RAG Knowledge Engine -->
+          <!-- Featured 03 -->
           <div onclick="openProjectModal(2)" data-cursor-label="VIEW CASE" class="glass-card rounded-3xl p-4 sm:p-5 cursor-pointer group flex flex-col justify-between">
             <div>
               <div class="project-media-frame h-44 mb-4">
@@ -653,7 +667,7 @@
                      alt="Enterprise RAG Knowledge Engine React and Python"
                      class="w-full h-full object-cover" />
                 <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/20 to-transparent"></div>
-                <span class="absolute top-3 left-3 px-2.5 py-1 rounded-lg glass-pill font-mono text-[9px] tracking-[0.16em] text-champagne uppercase">REACT.JS • PYTHON RAG</span>
+                <span class="absolute top-3 left-3 px-2.5 py-1 rounded-lg glass-pill font-mono text-[9px] tracking-[0.15em] text-champagne uppercase">REACT.JS • PYTHON RAG</span>
               </div>
               <h3 class="font-display font-semibold text-2xl text-ivory group-hover:text-champagne transition-colors">Enterprise RAG Knowledge Engine</h3>
               <p class="text-xs text-muted mt-2 leading-relaxed">
@@ -672,7 +686,7 @@
       </div>
 
       <!-- Trustworthy Pricing & Static-to-Enterprise CTA Banner -->
-      <div class="glass-card rounded-3xl p-6 sm:p-8 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 reveal-up">
+      <div class="glass-card rounded-3xl p-6 sm:p-8 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
         <div class="space-y-2 max-w-2xl">
           <span class="font-mono text-[10px] tracking-[0.2em] text-champagne uppercase">TRANSPARENT SOLO DEVELOPER RATES • NO AGENCY MARKUPS</span>
           <h3 class="font-display font-semibold text-2xl sm:text-3xl text-ivory">Need a Simple Static Business Website or a Full-Stack Custom System?</h3>
@@ -681,8 +695,8 @@
           </p>
         </div>
         <div class="flex flex-wrap gap-3 shrink-0">
-          <button data-route="services" data-cursor-label="RATES" class="route-link magnetic-btn px-5 py-3 rounded-xl btn-gold text-xs">Explore Full Rate Card</button>
-          <button data-route="contact" data-cursor-label="QUOTE" class="route-link magnetic-btn px-5 py-3 rounded-xl btn-frosted text-xs text-champagne">Build Instant Quote &rarr;</button>
+          <button type="button" data-route="services" data-cursor-label="RATES" class="route-link magnetic-btn px-5 py-3 rounded-xl btn-gold text-xs">Explore Full Rate Card</button>
+          <button type="button" data-route="contact" data-cursor-label="QUOTE" class="route-link magnetic-btn px-5 py-3 rounded-xl btn-frosted text-xs text-champagne">Build Instant Quote &rarr;</button>
         </div>
       </div>
     </section>
@@ -702,25 +716,22 @@
 
         <!-- Category Filter Tabs -->
         <div class="flex flex-wrap gap-2">
-          <button onclick="filterProjects('all', this)" data-cursor-label="ALL" class="proj-tab px-3.5 py-2 rounded-xl font-mono text-[11px] tracking-wider btn-gold">ALL (07)</button>
-          <button onclick="filterProjects('flutter', this)" data-cursor-label="MOBILE" class="proj-tab px-3.5 py-2 rounded-xl font-mono text-[11px] tracking-wider btn-frosted">FLUTTER &amp; MOBILE</button>
-          <button onclick="filterProjects('erp', this)" data-cursor-label="ERP/CRM" class="proj-tab px-3.5 py-2 rounded-xl font-mono text-[11px] tracking-wider btn-frosted">ERP &amp; CRM</button>
-          <button onclick="filterProjects('dotnet', this)" data-cursor-label=".NET/SQL" class="proj-tab px-3.5 py-2 rounded-xl font-mono text-[11px] tracking-wider btn-frosted">.NET &amp; SQL APIS</button>
-          <button onclick="filterProjects('web', this)" data-cursor-label="WEB/AI" class="proj-tab px-3.5 py-2 rounded-xl font-mono text-[11px] tracking-wider btn-frosted">WEB &amp; AI</button>
+          <button type="button" onclick="filterProjects('all', this)" data-cursor-label="ALL" class="proj-tab px-3.5 py-2 rounded-xl font-mono text-[11px] tracking-wider btn-gold">ALL (07)</button>
+          <button type="button" onclick="filterProjects('flutter', this)" data-cursor-label="MOBILE" class="proj-tab px-3.5 py-2 rounded-xl font-mono text-[11px] tracking-wider btn-frosted">FLUTTER &amp; MOBILE</button>
+          <button type="button" onclick="filterProjects('erp', this)" data-cursor-label="ERP/CRM" class="proj-tab px-3.5 py-2 rounded-xl font-mono text-[11px] tracking-wider btn-frosted">ERP &amp; CRM</button>
+          <button type="button" onclick="filterProjects('dotnet', this)" data-cursor-label=".NET/SQL" class="proj-tab px-3.5 py-2 rounded-xl font-mono text-[11px] tracking-wider btn-frosted">.NET &amp; SQL APIS</button>
+          <button type="button" onclick="filterProjects('web', this)" data-cursor-label="WEB/AI" class="proj-tab px-3.5 py-2 rounded-xl font-mono text-[11px] tracking-wider btn-frosted">WEB &amp; AI</button>
         </div>
       </div>
 
-      <!-- Asymmetric 3D-Tilt Glass Cards Grid -->
-      <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <!-- Populated dynamically via JS -->
-      </div>
+      <!-- 3D-Tilt Glass Cards Grid -->
+      <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
     </section>
 
     <!-- =================================================================== -->
     <!-- PAGE 03: CAPABILITIES, TECH RATES & PRICING (#services)             -->
     <!-- =================================================================== -->
     <section id="page-services" class="page-section space-y-14">
-      <!-- Header + Currency Switcher Callout -->
       <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
         <div class="max-w-3xl">
           <span class="font-mono text-[11px] tracking-[0.2em] text-champagne uppercase">03 // TRANSPARENT SOLO DEVELOPER RATES &amp; PACKAGES</span>
@@ -729,7 +740,7 @@
             Industry-benchmarked independent developer pricing—from simple static business websites to full-stack Flutter, .NET 8, React.js, and Python RAG systems. Use the header toggle to switch between <strong class="text-ivory">₹ INR</strong> and <strong class="text-ivory">$ USD</strong>.
           </p>
         </div>
-        <button onclick="toggleCurrency()" data-cursor-label="SWITCH" class="magnetic-btn self-start lg:self-end px-4 py-2.5 rounded-xl btn-frosted font-mono text-xs text-champagne flex items-center gap-2">
+        <button type="button" onclick="toggleCurrency()" data-cursor-label="SWITCH" class="magnetic-btn self-start lg:self-end px-4 py-2.5 rounded-xl btn-frosted font-mono text-xs text-champagne flex items-center gap-2">
           <span>Active Currency:</span>
           <strong id="services-currency-badge" class="text-ivory">₹ INR (Indian Market)</strong>
         </button>
@@ -757,7 +768,7 @@
         </div>
       </div>
 
-      <!-- 2. Static & Simple Business Websites (Industry-Standard Transparent Tiers) -->
+      <!-- 2. Static & Simple Business Websites -->
       <div class="space-y-4">
         <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
           <div>
@@ -768,7 +779,6 @@
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
-          <!-- Static 01 -->
           <div class="glass-card rounded-3xl p-5 flex flex-col justify-between space-y-5" data-cursor-label="LANDING">
             <div class="space-y-3">
               <div class="flex items-center justify-between">
@@ -783,10 +793,9 @@
                 <li>&bull; Mobile-first speed &amp; SSL deployment</li>
               </ul>
             </div>
-            <button onclick="selectQuotePreset('static_landing')" data-cursor-label="SELECT" class="w-full py-2.5 rounded-xl btn-frosted font-mono text-[11px] text-champagne uppercase">Quote Landing Page &rarr;</button>
+            <button type="button" onclick="selectQuotePreset('static_landing')" data-cursor-label="SELECT" class="w-full py-2.5 rounded-xl btn-frosted font-mono text-[11px] text-champagne uppercase">Quote Landing Page &rarr;</button>
           </div>
 
-          <!-- Static 02 -->
           <div class="glass-card rounded-3xl p-5 flex flex-col justify-between space-y-5 border-champagne/40" data-cursor-label="POPULAR">
             <div class="space-y-3">
               <div class="flex items-center justify-between">
@@ -801,10 +810,9 @@
                 <li>&bull; Basic on-page SEO &amp; 2 revision rounds</li>
               </ul>
             </div>
-            <button onclick="selectQuotePreset('static_brochure')" data-cursor-label="SELECT" class="w-full py-2.5 rounded-xl btn-gold font-mono text-[11px] uppercase">Quote Brochure Site &rarr;</button>
+            <button type="button" onclick="selectQuotePreset('static_brochure')" data-cursor-label="SELECT" class="w-full py-2.5 rounded-xl btn-gold font-mono text-[11px] uppercase">Quote Brochure Site &rarr;</button>
           </div>
 
-          <!-- Static 03 -->
           <div class="glass-card rounded-3xl p-5 flex flex-col justify-between space-y-5" data-cursor-label="MULTI-PAGE">
             <div class="space-y-3">
               <div class="flex items-center justify-between">
@@ -819,10 +827,9 @@
                 <li>&bull; Performance tuning &amp; analytics setup</li>
               </ul>
             </div>
-            <button onclick="selectQuotePreset('static_leads')" data-cursor-label="SELECT" class="w-full py-2.5 rounded-xl btn-frosted font-mono text-[11px] text-champagne uppercase">Quote Lead Site &rarr;</button>
+            <button type="button" onclick="selectQuotePreset('static_leads')" data-cursor-label="SELECT" class="w-full py-2.5 rounded-xl btn-frosted font-mono text-[11px] text-champagne uppercase">Quote Lead Site &rarr;</button>
           </div>
 
-          <!-- Static 04 -->
           <div class="glass-card rounded-3xl p-5 flex flex-col justify-between space-y-5" data-cursor-label="CMS SITE">
             <div class="space-y-3">
               <div class="flex items-center justify-between">
@@ -837,7 +844,7 @@
                 <li>&bull; Admin training walkthrough &amp; 30-day support</li>
               </ul>
             </div>
-            <button onclick="selectQuotePreset('dynamic_cms')" data-cursor-label="SELECT" class="w-full py-2.5 rounded-xl btn-frosted font-mono text-[11px] text-champagne uppercase">Quote CMS Website &rarr;</button>
+            <button type="button" onclick="selectQuotePreset('dynamic_cms')" data-cursor-label="SELECT" class="w-full py-2.5 rounded-xl btn-frosted font-mono text-[11px] text-champagne uppercase">Quote CMS Website &rarr;</button>
           </div>
         </div>
       </div>
@@ -909,14 +916,14 @@
         </div>
       </div>
 
-      <!-- 4. Trustworthy Engagement Terms & Zero-Hidden-Cost Guarantees -->
+      <!-- 4. Trustworthy Engagement Terms -->
       <div class="glass-card rounded-3xl p-6 sm:p-8 space-y-5">
         <div class="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-4">
           <div>
             <span class="font-mono text-[10px] tracking-[0.2em] text-champagne uppercase">D // TRUST, OWNERSHIP &amp; PAYMENT TRANSPARENCY</span>
             <h3 class="font-display font-semibold text-2xl sm:text-3xl text-ivory mt-1">Clear Milestones. Zero Hidden Fees.</h3>
           </div>
-          <button data-route="contact" data-cursor-label="QUOTE" class="route-link px-5 py-2.5 rounded-xl btn-gold text-xs">Generate Custom Quote &rarr;</button>
+          <button type="button" data-route="contact" data-cursor-label="QUOTE" class="route-link px-5 py-2.5 rounded-xl btn-gold text-xs">Generate Custom Quote &rarr;</button>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-xs">
@@ -925,23 +932,20 @@
             <p class="font-semibold text-ivory">50/50 or 30/40/30 Split</p>
             <p class="text-muted leading-relaxed">Static sites: 50% advance, 50% on go-live. Apps &amp; ERPs: 30% kickoff, 40% core demo, 30% final handover.</p>
           </div>
-
           <div class="p-4 rounded-2xl bg-white/[0.02] border border-white/10 space-y-1.5">
             <span class="font-mono text-[10px] text-champagne uppercase">02 // CLIENT-OWNED ASSETS</span>
             <p class="font-semibold text-ivory">100% Account &amp; Code Control</p>
             <p class="text-muted leading-relaxed">Domains, Firebase/AWS, Razorpay, and Play Store accounts are registered in your name with full source transfer.</p>
           </div>
-
           <div class="p-4 rounded-2xl bg-white/[0.02] border border-white/10 space-y-1.5">
             <span class="font-mono text-[10px] text-champagne uppercase">03 // THIRD-PARTY ACTUALS</span>
             <p class="font-semibold text-ivory">Separated Recurring Costs</p>
-            <p class="text-muted leading-relaxed">Yearly domain (~₹500–₹1,500/yr) and cloud/LLM API usage are billed transparently at actual provider cost—never inflated.</p>
+            <p class="text-muted leading-relaxed">Yearly domain and cloud/LLM API usage are billed transparently at actual provider cost—never inflated.</p>
           </div>
-
           <div class="p-4 rounded-2xl bg-white/[0.02] border border-white/10 space-y-1.5">
             <span class="font-mono text-[10px] text-champagne uppercase">04 // REVISIONS &amp; WARRANTY</span>
             <p class="font-semibold text-ivory">2 Revision Rounds + Warranty</p>
-            <p class="text-muted leading-relaxed">Includes 2 structured UI/content revision rounds during build plus 14–30 days of post-launch bug-fix warranty.</p>
+            <p class="text-muted leading-relaxed">Includes 2 structured UI/content revision rounds during build plus post-launch bug-fix warranty.</p>
           </div>
         </div>
       </div>
@@ -954,7 +958,7 @@
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
         <div>
           <span class="font-mono text-[11px] tracking-[0.2em] text-champagne uppercase">04 // SPATIAL COMPUTING SANDBOX</span>
-          <h1 class="font-display font-normal text-4xl sm:text-6xl text-ivory mt-2">3D &amp; Glass <span class="text-gold-gradient italic">Lab</span></h1>
+          <h1 class="font-display font-normal fluid-page-title text-ivory mt-2">3D &amp; Glass <span class="text-gold-gradient italic">Lab</span></h1>
         </div>
         <p class="text-xs sm:text-sm text-muted max-w-md">
           Customize the real-time Three.js architectural node core, lighting atmosphere, PBR material finishes, and live CSS glassmorphism parameters.
@@ -962,18 +966,16 @@
       </div>
 
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
-        <!-- Interactive Three.js Viewport -->
         <div class="lg:col-span-7 glass-card rounded-3xl p-4 flex flex-col justify-between">
           <div class="flex items-center justify-between px-2 pb-3 border-b border-white/10 font-mono text-[10px] tracking-[0.16em] text-champagne uppercase">
             <span>WEBGL VIEWPORT // DRAG TO ROTATE</span>
             <span id="lab-active-preset">ATMOSPHERE: MIDNIGHT ECLIPSE</span>
           </div>
 
-          <div id="lab-canvas-wrap" data-cursor-label="DRAG 3D" class="relative w-full h-[380px] sm:h-[450px] rounded-2xl overflow-hidden bg-[#060608] my-3">
+          <div id="lab-canvas-wrap" data-cursor-label="DRAG 3D" class="relative w-full h-[360px] sm:h-[440px] rounded-2xl overflow-hidden bg-[#060608] my-3">
             <canvas id="lab-webgl-canvas" class="w-full h-full block"></canvas>
 
-            <!-- Live Glassmorphism Shader/CSS Tuner Preview Card -->
-            <div id="live-glass-card" class="absolute bottom-5 left-5 right-5 sm:right-auto sm:w-80 rounded-2xl p-4 transition-all duration-150"
+            <div id="live-glass-card" class="absolute bottom-4 left-4 right-4 sm:right-auto sm:w-80 rounded-2xl p-4 transition-all duration-150"
                  style="background: rgba(255, 255, 255, 0.04); backdrop-filter: blur(22px) saturate(140%); -webkit-backdrop-filter: blur(22px) saturate(140%); border: 1px solid rgba(230, 199, 156, 0.35);">
               <div class="flex items-center justify-between font-mono text-[9px] tracking-[0.16em] text-champagne uppercase">
                 <span id="lab-finish-tag">FINISH: BRUSHED GOLD</span>
@@ -985,39 +987,34 @@
           </div>
         </div>
 
-        <!-- Real-Time Configurator Controls -->
-        <div class="lg:col-span-5 glass-card rounded-3xl p-6 space-y-5">
-          <!-- Atmosphere Presets -->
+        <div class="lg:col-span-5 glass-card rounded-3xl p-5 sm:p-6 space-y-5">
           <div>
             <label class="block font-mono text-[10px] tracking-[0.18em] text-champagne uppercase mb-2">01. Atmosphere Presets</label>
             <div class="grid grid-cols-3 gap-2">
-              <button onclick="setLabAtmosphere('daylight', this)" data-cursor-label="LIGHT" class="lab-atm-btn py-2.5 px-2 rounded-xl text-xs font-medium btn-frosted">Daylight</button>
-              <button onclick="setLabAtmosphere('sunset', this)" data-cursor-label="SUNSET" class="lab-atm-btn py-2.5 px-2 rounded-xl text-xs font-medium btn-frosted">Golden Sunset</button>
-              <button onclick="setLabAtmosphere('midnight', this)" data-cursor-label="ECLIPSE" class="lab-atm-btn py-2.5 px-2 rounded-xl text-xs font-medium btn-gold">Midnight Eclipse</button>
+              <button type="button" onclick="setLabAtmosphere('daylight', this)" data-cursor-label="LIGHT" class="lab-atm-btn py-2.5 px-2 rounded-xl text-xs font-medium btn-frosted">Daylight</button>
+              <button type="button" onclick="setLabAtmosphere('sunset', this)" data-cursor-label="SUNSET" class="lab-atm-btn py-2.5 px-2 rounded-xl text-xs font-medium btn-frosted">Golden Sunset</button>
+              <button type="button" onclick="setLabAtmosphere('midnight', this)" data-cursor-label="ECLIPSE" class="lab-atm-btn py-2.5 px-2 rounded-xl text-xs font-medium btn-gold">Midnight Eclipse</button>
             </div>
           </div>
 
-          <!-- Material / Finish Swatches -->
           <div>
             <label class="block font-mono text-[10px] tracking-[0.18em] text-champagne uppercase mb-2">02. Material / Finish Swatches</label>
             <div class="grid grid-cols-3 gap-2">
-              <button onclick="setLabMaterial('gold', this)" data-cursor-label="GOLD" class="lab-mat-btn py-2.5 px-2 rounded-xl text-xs font-medium btn-gold">Brushed Gold</button>
-              <button onclick="setLabMaterial('basalt', this)" data-cursor-label="BASALT" class="lab-mat-btn py-2.5 px-2 rounded-xl text-xs font-medium btn-frosted">Obsidian Basalt</button>
-              <button onclick="setLabMaterial('quartz', this)" data-cursor-label="QUARTZ" class="lab-mat-btn py-2.5 px-2 rounded-xl text-xs font-medium btn-frosted">Frosted Quartz</button>
+              <button type="button" onclick="setLabMaterial('gold', this)" data-cursor-label="GOLD" class="lab-mat-btn py-2.5 px-2 rounded-xl text-xs font-medium btn-gold">Brushed Gold</button>
+              <button type="button" onclick="setLabMaterial('basalt', this)" data-cursor-label="BASALT" class="lab-mat-btn py-2.5 px-2 rounded-xl text-xs font-medium btn-frosted">Obsidian Basalt</button>
+              <button type="button" onclick="setLabMaterial('quartz', this)" data-cursor-label="QUARTZ" class="lab-mat-btn py-2.5 px-2 rounded-xl text-xs font-medium btn-frosted">Frosted Quartz</button>
             </div>
           </div>
 
-          <!-- Feature Toggles -->
           <div>
             <label class="block font-mono text-[10px] tracking-[0.18em] text-champagne uppercase mb-2">03. 3D Scene Feature Toggles</label>
             <div class="grid grid-cols-3 gap-2">
-              <button id="btn-toggle-glow" onclick="toggleLabFeature('glow')" data-cursor-label="GLOW" class="py-2 px-2 rounded-xl font-mono text-[10px] btn-gold">CORE GLOW: ON</button>
-              <button id="btn-toggle-rings" onclick="toggleLabFeature('rings')" data-cursor-label="RINGS" class="py-2 px-2 rounded-xl font-mono text-[10px] btn-gold">RINGS: ON</button>
-              <button id="btn-toggle-grid" onclick="toggleLabFeature('grid')" data-cursor-label="GRID" class="py-2 px-2 rounded-xl font-mono text-[10px] btn-gold">GRID: ON</button>
+              <button type="button" id="btn-toggle-glow" onclick="toggleLabFeature('glow')" data-cursor-label="GLOW" class="py-2 px-2 rounded-xl font-mono text-[10px] btn-gold">CORE GLOW: ON</button>
+              <button type="button" id="btn-toggle-rings" onclick="toggleLabFeature('rings')" data-cursor-label="RINGS" class="py-2 px-2 rounded-xl font-mono text-[10px] btn-gold">RINGS: ON</button>
+              <button type="button" id="btn-toggle-grid" onclick="toggleLabFeature('grid')" data-cursor-label="GRID" class="py-2 px-2 rounded-xl font-mono text-[10px] btn-gold">GRID: ON</button>
             </div>
           </div>
 
-          <!-- Live Glassmorphism UI Sliders -->
           <div class="space-y-4 pt-2 border-t border-white/10">
             <div>
               <div class="flex justify-between font-mono text-[10px] text-muted uppercase mb-1.5">
@@ -1040,6 +1037,198 @@
     </section>
 
     <!-- =================================================================== -->
+    <!-- PAGE 05: ENGINEERING PROCESS & DELIVERY (#process)                  -->
+    <!-- =================================================================== -->
+    <section id="page-process" class="page-section space-y-12">
+      <div class="max-w-3xl space-y-3">
+        <span class="font-mono text-[11px] tracking-[0.2em] text-champagne uppercase">05 // DELIVERY METHODOLOGY &amp; ARCHITECTURE LIFECYCLE</span>
+        <h1 class="font-display font-normal fluid-page-title text-ivory">
+          Disciplined <span class="text-gold-gradient italic">Engineering</span> Process
+        </h1>
+        <p class="text-sm sm:text-base text-muted leading-relaxed">
+          Every engagement follows a clear four-phase engineering lifecycle—from schema and role design to staging verification, production rollout, and full client ownership transfer.
+        </p>
+      </div>
+
+      <!-- 4-Phase Delivery Roadmap -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+        <div class="glass-card rounded-3xl p-5 sm:p-6 space-y-3" data-cursor-label="PHASE 01">
+          <div class="flex items-center justify-between">
+            <span class="font-mono text-xs font-semibold text-champagne px-2.5 py-1 rounded-lg bg-champagne/10 border border-champagne/30">PHASE 01</span>
+            <span class="font-mono text-[10px] text-muted">DAYS 1–3</span>
+          </div>
+          <h2 class="font-display font-semibold text-2xl text-ivory">Discovery &amp; Schema</h2>
+          <p class="text-xs text-muted leading-relaxed">
+            Map user roles (Admin, Staff, Customer/Helpline), POS/ERP ledger rules, vector RAG chunking or .NET 8 SQL tables, and locked sprint milestones.
+          </p>
+          <ul class="space-y-1 pt-2 border-t border-white/10 text-[11px] text-ivory/85">
+            <li>&bull; Role &amp; permission matrix</li>
+            <li>&bull; Database / Firestore / SQL design</li>
+            <li>&bull; Fixed milestone schedule</li>
+          </ul>
+        </div>
+
+        <div class="glass-card rounded-3xl p-5 sm:p-6 space-y-3" data-cursor-label="PHASE 02">
+          <div class="flex items-center justify-between">
+            <span class="font-mono text-xs font-semibold text-champagne px-2.5 py-1 rounded-lg bg-champagne/10 border border-champagne/30">PHASE 02</span>
+            <span class="font-mono text-[10px] text-muted">WEEK 1–3</span>
+          </div>
+          <h2 class="font-display font-semibold text-2xl text-ivory">Core Build &amp; APIs</h2>
+          <p class="text-xs text-muted leading-relaxed">
+            Build Flutter screens &amp; Riverpod/Hive state, React.js/Tailwind frontends, .NET 8 REST APIs, Python RAG pipelines, or WebRTC/Razorpay integrations.
+          </p>
+          <ul class="space-y-1 pt-2 border-t border-white/10 text-[11px] text-ivory/85">
+            <li>&bull; Clean modular code &amp; Git commits</li>
+            <li>&bull; Offline sync &amp; auth security</li>
+            <li>&bull; Live staging checkpoints</li>
+          </ul>
+        </div>
+
+        <div class="glass-card rounded-3xl p-5 sm:p-6 space-y-3" data-cursor-label="PHASE 03">
+          <div class="flex items-center justify-between">
+            <span class="font-mono text-xs font-semibold text-champagne px-2.5 py-1 rounded-lg bg-champagne/10 border border-champagne/30">PHASE 03</span>
+            <span class="font-mono text-[10px] text-muted">QA &amp; HARDENING</span>
+          </div>
+          <h2 class="font-display font-semibold text-2xl text-ivory">Verification &amp; Polish</h2>
+          <p class="text-xs text-muted leading-relaxed">
+            Test billing/Udhaar math, barcode scanning, WebRTC rooms, RAG citations, responsive mobile-to-desktop layouts, and error/edge-case handling.
+          </p>
+          <ul class="space-y-1 pt-2 border-t border-white/10 text-[11px] text-ivory/85">
+            <li>&bull; End-to-end flow &amp; role checks</li>
+            <li>&bull; Mobile, tablet &amp; desktop QA</li>
+            <li>&bull; 2 structured revision rounds</li>
+          </ul>
+        </div>
+
+        <div class="glass-card rounded-3xl p-5 sm:p-6 space-y-3" data-cursor-label="PHASE 04">
+          <div class="flex items-center justify-between">
+            <span class="font-mono text-xs font-semibold text-champagne px-2.5 py-1 rounded-lg bg-champagne/10 border border-champagne/30">PHASE 04</span>
+            <span class="font-mono text-[10px] text-muted">HANDOVER</span>
+          </div>
+          <h2 class="font-display font-semibold text-2xl text-ivory">Launch &amp; Ownership</h2>
+          <p class="text-xs text-muted leading-relaxed">
+            Deploy to GitHub Pages, cloud hosting, or APK/AAB builds with full transfer of repositories, domains, cloud accounts, and post-launch support.
+          </p>
+          <ul class="space-y-1 pt-2 border-t border-white/10 text-[11px] text-ivory/85">
+            <li>&bull; 100% client source &amp; account control</li>
+            <li>&bull; Setup notes &amp; walkthrough</li>
+            <li>&bull; Bug-fix warranty window</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Architecture Standards Grid -->
+      <div class="glass-card rounded-3xl p-6 sm:p-8 space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-4">
+          <div>
+            <span class="font-mono text-[10px] tracking-[0.2em] text-champagne uppercase">ENGINEERING STANDARDS</span>
+            <h2 class="font-display font-semibold text-2xl sm:text-3xl text-ivory mt-1">How Every System Is Built</h2>
+          </div>
+          <button type="button" data-route="contact" data-cursor-label="QUOTE" class="route-link px-5 py-2.5 rounded-xl btn-gold text-xs">Start a Sprint &rarr;</button>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5 text-xs">
+          <div class="p-4 rounded-2xl bg-white/[0.02] border border-white/10 space-y-2">
+            <span class="font-mono text-[10px] text-champagne uppercase">01 // ROLE-BASED ACCESS &amp; DATA INTEGRITY</span>
+            <p class="text-sm font-semibold text-ivory">Strict Permissions &amp; Accurate Ledgers</p>
+            <p class="text-muted leading-relaxed">Separate Admin, Staff, Helpline, and Customer flows with validated transactions for gold rates, Karigar balances, Udhaar credit, and orders.</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-white/[0.02] border border-white/10 space-y-2">
+            <span class="font-mono text-[10px] text-champagne uppercase">02 // OFFLINE RESILIENCE &amp; REAL-TIME SYNC</span>
+            <p class="text-sm font-semibold text-ivory">Fast Under Real-World Conditions</p>
+            <p class="text-muted leading-relaxed">Combines local Hive/SQLite persistence, Firestore/WebRTC real-time streams, and indexed MS SQL / Python FastAPI endpoints.</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-white/[0.02] border border-white/10 space-y-2">
+            <span class="font-mono text-[10px] text-champagne uppercase">03 // RESPONSIVE &amp; MAINTAINABLE UI</span>
+            <p class="text-sm font-semibold text-ivory">Clean Craft Across Every Screen</p>
+            <p class="text-muted leading-relaxed">Thoughtful spacing, legible typography, and responsive grids across phones, tablets, laptops, and wide displays with zero clutter.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- PAGE 06: ENGINEERING PROFILE (#about)                               -->
+    <!-- =================================================================== -->
+    <section id="page-about" class="page-section space-y-12">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <div class="lg:col-span-7 space-y-5">
+          <span class="font-mono text-[11px] tracking-[0.2em] text-champagne uppercase">06 // ENGINEERING PROFILE</span>
+          <h1 class="font-display font-normal fluid-page-title text-ivory">
+            End-to-End Ownership.<br /><span class="text-gold-gradient italic">From Tap to Query.</span>
+          </h1>
+          <p class="text-sm sm:text-base text-ivory/85 leading-relaxed">
+            I am <strong class="text-champagne font-medium">Tariq Ali</strong>, a Full-Stack Mobile &amp; Software Developer based in <strong class="text-ivory font-medium">Indira Nagar, Lucknow, Uttar Pradesh, India</strong>. I build practical, production-focused mobile apps, business ERPs &amp; POS systems, .NET 8 &amp; SQL Server backends, Python RAG knowledge engines, and modern web interfaces.
+          </p>
+          <p class="text-xs sm:text-sm text-muted leading-relaxed">
+            Working directly with founders and business owners gives you fast communication, clear milestones, transparent pricing, and full ownership of your code, domains, and cloud accounts.
+          </p>
+
+          <!-- Verified Links (Strictly Zero Phone Numbers) -->
+          <div class="flex flex-wrap gap-3 pt-2">
+            <a href="mailto:ta5877286@gmail.com" data-cursor-label="EMAIL" class="magnetic-btn px-4 py-2.5 rounded-xl btn-gold text-xs">ta5877286@gmail.com</a>
+            <a href="https://linkedin.com/in/tariqali2002" target="_blank" rel="noopener noreferrer" data-cursor-label="LINKEDIN" class="magnetic-btn px-4 py-2.5 rounded-xl btn-frosted text-xs">LinkedIn</a>
+            <a href="https://github.com/Tariqali2002" target="_blank" rel="noopener noreferrer" data-cursor-label="GITHUB" class="magnetic-btn px-4 py-2.5 rounded-xl btn-frosted text-xs">GitHub</a>
+            <a href="https://tariqali2002.github.io/tariq-portfolio" target="_blank" rel="noopener noreferrer" data-cursor-label="PORTFOLIO" class="magnetic-btn px-4 py-2.5 rounded-xl btn-frosted text-xs">Portfolio</a>
+          </div>
+        </div>
+
+        <!-- Key Engineering Milestones -->
+        <div class="lg:col-span-5 glass-card rounded-3xl p-6 space-y-4">
+          <span class="font-mono text-[10px] tracking-[0.2em] text-champagne uppercase">KEY ENGINEERING MILESTONES</span>
+          <div class="space-y-3">
+            <div class="p-4 rounded-2xl bg-white/[0.02] border border-white/10">
+              <span class="font-mono text-[10px] text-champagne">FLUTTER ERP, POS &amp; CRM</span>
+              <p class="text-sm font-semibold text-ivory mt-0.5">Jewellery ERP, Kirana POS &amp; Oakbiew CRM</p>
+              <p class="text-xs text-muted mt-1">Built multi-role Firebase &amp; Hive apps with live bullion rates, barcode billing, Udhaar ledgers, and lead/attendance routing.</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-white/[0.02] border border-white/10">
+              <span class="font-mono text-[10px] text-champagne">ENTERPRISE .NET, PYTHON &amp; AI</span>
+              <p class="text-sm font-semibold text-ivory mt-0.5">Jyotish Mantra &amp; Enterprise RAG Engine</p>
+              <p class="text-xs text-muted mt-1">Architected .NET 8 + MS SQL platforms with Razorpay and React.js + Python FastAPI vector retrieval portals.</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-white/[0.02] border border-white/10">
+              <span class="font-mono text-[10px] text-champagne">REAL-TIME WEBRTC &amp; 3D WEBGL</span>
+              <p class="text-sm font-semibold text-ivory mt-0.5">Lovie&amp;Dovie, Spa Portal &amp; Spatial UI</p>
+              <p class="text-xs text-muted mt-1">Developed synced watch parties with LiveKit WebRTC, clinic/spa portals, and interactive Three.js showcases.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Verified Tech Stack Matrix -->
+      <div class="space-y-4">
+        <span class="font-mono text-[11px] tracking-[0.2em] text-champagne uppercase">VERIFIED TECH STACK MATRIX</span>
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+          <div class="glass-card rounded-2xl p-4 text-center" data-cursor-label="MOBILE">
+            <p class="font-mono text-xs font-semibold text-champagne">Flutter &amp; Dart</p>
+            <p class="text-[11px] text-muted mt-1">Riverpod • Hive • POS</p>
+          </div>
+          <div class="glass-card rounded-2xl p-4 text-center" data-cursor-label="FRONTEND">
+            <p class="font-mono text-xs font-semibold text-ivory">React &amp; Next.js</p>
+            <p class="text-[11px] text-muted mt-1">Tailwind • Three.js</p>
+          </div>
+          <div class="glass-card rounded-2xl p-4 text-center" data-cursor-label="BACKEND">
+            <p class="font-mono text-xs font-semibold text-champagne">.NET 8 &amp; Python</p>
+            <p class="text-[11px] text-muted mt-1">REST APIs • FastAPI RAG</p>
+          </div>
+          <div class="glass-card rounded-2xl p-4 text-center" data-cursor-label="DATABASE">
+            <p class="font-mono text-xs font-semibold text-ivory">MS SQL &amp; Vector DB</p>
+            <p class="text-[11px] text-muted mt-1">Schemas • Embeddings</p>
+          </div>
+          <div class="glass-card rounded-2xl p-4 text-center" data-cursor-label="REALTIME">
+            <p class="font-mono text-xs font-semibold text-champagne">Firebase &amp; LiveKit</p>
+            <p class="text-[11px] text-muted mt-1">Firestore • WebRTC</p>
+          </div>
+          <div class="glass-card rounded-2xl p-4 text-center" data-cursor-label="CLOUD">
+            <p class="font-mono text-xs font-semibold text-ivory">Docker &amp; AWS</p>
+            <p class="text-[11px] text-muted mt-1">CI/CD • Razorpay</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
     <!-- PAGE 07: INTERACTIVE QUOTATION BUILDER & CONTACT (#contact)         -->
     <!-- =================================================================== -->
     <section id="page-contact" class="page-section space-y-10">
@@ -1051,7 +1240,7 @@
             Select your website or software tier, toggle optional modules, inspect the live milestone payment split, copy a formatted proposal, or transmit your brief directly.
           </p>
         </div>
-        <button onclick="toggleCurrency()" data-cursor-label="CURRENCY" class="magnetic-btn self-start lg:self-end px-4 py-2.5 rounded-xl btn-frosted font-mono text-xs text-champagne">
+        <button type="button" onclick="toggleCurrency()" data-cursor-label="CURRENCY" class="magnetic-btn self-start lg:self-end px-4 py-2.5 rounded-xl btn-frosted font-mono text-xs text-champagne">
           Currency: <strong id="quote-currency-badge" class="text-ivory">₹ INR</strong>
         </button>
       </div>
@@ -1064,7 +1253,6 @@
             <span class="font-mono text-[10px] tracking-widest text-champagne uppercase">LIVE ESTIMATE</span>
           </div>
 
-          <!-- 01. Base Package Selector -->
           <div>
             <label class="block font-mono text-[10px] tracking-[0.18em] text-muted uppercase mb-2">01. Select Base Solution Tier</label>
             <div class="grid grid-cols-2 gap-2">
@@ -1087,9 +1275,8 @@
             </div>
           </div>
 
-          <!-- 02. Optional Add-On Modules -->
           <div class="space-y-2">
-            <label class="block font-mono text-[10px] tracking-[0.18em] text-muted uppercase">02. Optional Feature Add-Ons</label>
+            <label class="block font-mono text-[10px] tracking-[0.18em] text-muted uppercase mb-2">02. Optional Feature Add-Ons</label>
 
             <label class="flex items-center justify-between gap-3 p-3 rounded-2xl bg-white/[0.02] border border-white/10 cursor-pointer hover:border-champagne/40 transition-colors">
               <span class="text-xs text-ivory">WhatsApp Lead Automation + Local SEO &amp; Google Map Setup</span>
@@ -1124,7 +1311,6 @@
             </label>
           </div>
 
-          <!-- 03. Delivery Timeline Pace -->
           <div>
             <div class="flex justify-between font-mono text-[10px] text-muted uppercase mb-1.5">
               <span>03. Delivery Timeline Pace</span>
@@ -1138,7 +1324,6 @@
             </div>
           </div>
 
-          <!-- Live Quotation Output Box + Milestone Split + Copy Button -->
           <div class="p-5 rounded-2xl bg-gradient-to-br from-champagne/15 to-obsidian border border-champagne/35 space-y-3">
             <div class="flex flex-wrap items-center justify-between gap-3">
               <div>
@@ -1185,7 +1370,7 @@
           <form id="contact-brief-form" onsubmit="handleBriefSubmit(event)" class="space-y-4">
             <div class="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-3.5">
               <h2 class="font-display font-semibold text-2xl text-ivory">Lock Your Quotation &amp; Brief</h2>
-              <span class="font-mono text-[10px] text-champagne uppercase">LUCKNOW, UTTAR PRADESH, INDIA</span>
+              <span class="font-mono text-[10px] text-champagne uppercase">INDIRA NAGAR, LUCKNOW</span>
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -1230,14 +1415,14 @@
             <p id="brief-confirmation-msg" class="text-sm text-muted max-w-md mx-auto leading-relaxed">
               Thank you. Your quotation estimate and technical brief are ready. For direct priority scheduling, email ta5877286@gmail.com.
             </p>
-            <button onclick="resetBriefForm()" data-cursor-label="RESET" class="px-6 py-2.5 rounded-xl btn-frosted font-mono text-xs tracking-wider text-champagne uppercase">Configure Another Quote</button>
+            <button type="button" onclick="resetBriefForm()" data-cursor-label="RESET" class="px-6 py-2.5 rounded-xl btn-frosted font-mono text-xs tracking-wider text-champagne uppercase">Configure Another Quote</button>
           </div>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- Full-Screen Case Study Modal (Page 01 & Page 02) -->
+  <!-- Full-Screen Case Study Modal -->
   <div id="case-study-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-3.5 sm:p-6 bg-obsidian/90 backdrop-blur-xl overflow-y-auto">
     <div class="glass-card rounded-3xl max-w-3xl w-full p-5 sm:p-8 relative space-y-5 border-champagne/40 my-auto">
       <div class="flex items-start justify-between gap-4">
@@ -1245,12 +1430,11 @@
           <span id="cs-badge" class="font-mono text-[10px] tracking-[0.2em] text-champagne uppercase">FLUTTER • FIREBASE</span>
           <h3 id="cs-title" class="font-display font-semibold text-2xl sm:text-4xl text-ivory mt-1">System Title</h3>
         </div>
-        <button onclick="closeProjectModal()" data-cursor-label="CLOSE" class="p-2.5 rounded-xl btn-frosted text-ivory hover:text-champagne shrink-0">
+        <button type="button" onclick="closeProjectModal()" data-cursor-label="CLOSE" class="p-2.5 rounded-xl btn-frosted text-ivory hover:text-champagne shrink-0">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
         </button>
       </div>
 
-      <!-- Modal Visual Preview Frame -->
       <div class="project-media-frame h-44 sm:h-60">
         <img id="cs-image" src="" alt="Project Visual Preview" class="w-full h-full object-cover" />
         <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/20 to-transparent"></div>
@@ -1270,275 +1454,6 @@
           <span id="cs-status" class="text-xs font-medium text-champagne mt-0.5 block">₹1,20,000 – ₹2,40,000</span>
         </div>
       </div>
-    </section>
-
-    <!-- =================================================================== -->
-    <!-- PAGE 06: ENGINEERING PROFILE (#about)                               -->
-    <!-- =================================================================== -->
-    <section id="page-about" class="page-section space-y-12">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-        <div class="lg:col-span-7 space-y-5">
-          <span class="font-mono text-[11px] tracking-[0.2em] text-champagne uppercase">06 // ENGINEERING PROFILE</span>
-          <h1 class="font-display font-normal text-4xl sm:text-6xl text-ivory leading-tight">
-            End-to-End Ownership.<br /><span class="text-gold-gradient italic">From Tap to Query.</span>
-          </h1>
-          <p class="text-sm sm:text-base text-ivory/85 leading-relaxed">
-            Based in <strong class="text-champagne font-medium">Lucknow, Uttar Pradesh, India</strong>, I am a Full-Stack Mobile &amp; Software Developer specializing in bridging intuitive mobile/web experiences with high-integrity backend APIs, AI retrieval pipelines, and relational/cloud databases.
-          </p>
-          <p class="text-xs sm:text-sm text-muted leading-relaxed">
-            Whether shipping a role-based Flutter &amp; Firebase Jewellery ERP, an offline-first Kirana POS &amp; Udhaar wallet app, a Python + React RAG knowledge engine, or a .NET 8 + MS SQL Server platform, my focus is clean architecture, contract clarity, and measurable reliability.
-          </p>
-
-          <!-- Verified Profiles (Strictly Zero Phone Numbers) -->
-          <div class="flex flex-wrap gap-3 pt-2">
-            <a href="mailto:ta5877286@gmail.com" data-cursor-label="EMAIL" class="magnetic-btn px-4 py-2.5 rounded-xl btn-gold text-xs">ta5877286@gmail.com</a>
-            <a href="https://linkedin.com/in/tariqali2002" target="_blank" rel="noopener noreferrer" data-cursor-label="LINKEDIN" class="magnetic-btn px-4 py-2.5 rounded-xl btn-frosted text-xs">LinkedIn</a>
-            <a href="https://github.com/Tariqali2002" target="_blank" rel="noopener noreferrer" data-cursor-label="GITHUB" class="magnetic-btn px-4 py-2.5 rounded-xl btn-frosted text-xs">GitHub</a>
-            <a href="https://tariqali2002.github.io/tariq-portfolio" target="_blank" rel="noopener noreferrer" data-cursor-label="PORTFOLIO" class="magnetic-btn px-4 py-2.5 rounded-xl btn-frosted text-xs">Live Portfolio</a>
-          </div>
-        </div>
-
-        <!-- Key Engineering Milestones -->
-        <div class="lg:col-span-5 glass-card rounded-3xl p-6 sm:p-7 space-y-4">
-          <span class="font-mono text-[10px] tracking-[0.2em] text-champagne uppercase">KEY ENGINEERING MILESTONES</span>
-          <div class="space-y-3">
-            <div class="p-4 rounded-2xl bg-white/[0.02] border border-white/10">
-              <span class="font-mono text-[10px] text-champagne">FLUTTER ERP, POS &amp; CRM</span>
-              <p class="text-sm font-semibold text-ivory mt-0.5">Jewellery ERP, Kirana POS &amp; Oakbiew CRM</p>
-              <p class="text-xs text-muted mt-1">Shipped multi-role Firebase &amp; Hive apps with live bullion rates, barcode billing, Udhaar ledgers, and lead routing.</p>
-            </div>
-            <div class="p-4 rounded-2xl bg-white/[0.02] border border-white/10">
-              <span class="font-mono text-[10px] text-champagne">ENTERPRISE .NET, PYTHON &amp; AI</span>
-              <p class="text-sm font-semibold text-ivory mt-0.5">Jyotish Mantra &amp; Enterprise RAG Engine</p>
-              <p class="text-xs text-muted mt-1">Architected .NET 8 + MS SQL platforms with Razorpay and React.js + Python FastAPI vector retrieval portals.</p>
-            </div>
-            <div class="p-4 rounded-2xl bg-white/[0.02] border border-white/10">
-              <span class="font-mono text-[10px] text-champagne">REAL-TIME WEBRTC &amp; 3D WEBGL</span>
-              <p class="text-sm font-semibold text-ivory mt-0.5">Lovie&amp;Dovie &amp; Spatial UI Systems</p>
-              <p class="text-xs text-muted mt-1">Built synced watch parties with LiveKit WebRTC, automated Spa portals, and Three.js interactive showcases.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Verified Tech Stack Matrix -->
-      <div class="space-y-4">
-        <span class="font-mono text-[11px] tracking-[0.2em] text-champagne uppercase">VERIFIED TECH STACK MATRIX</span>
-        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
-          <div class="glass-card rounded-2xl p-4 text-center" data-cursor-label="MOBILE">
-            <p class="font-mono text-xs font-semibold text-champagne">Flutter &amp; Dart</p>
-            <p class="text-[11px] text-muted mt-1">Riverpod • Hive • POS</p>
-          </div>
-          <div class="glass-card rounded-2xl p-4 text-center" data-cursor-label="FRONTEND">
-            <p class="font-mono text-xs font-semibold text-ivory">React &amp; Next.js</p>
-            <p class="text-[11px] text-muted mt-1">Tailwind • Three.js</p>
-          </div>
-          <div class="glass-card rounded-2xl p-4 text-center" data-cursor-label="BACKEND">
-            <p class="font-mono text-xs font-semibold text-champagne">.NET 8 &amp; Python</p>
-            <p class="text-[11px] text-muted mt-1">REST APIs • FastAPI RAG</p>
-          </div>
-          <div class="glass-card rounded-2xl p-4 text-center" data-cursor-label="DATABASE">
-            <p class="font-mono text-xs font-semibold text-ivory">MS SQL &amp; Vector DB</p>
-            <p class="text-[11px] text-muted mt-1">Schemas • Embeddings</p>
-          </div>
-          <div class="glass-card rounded-2xl p-4 text-center" data-cursor-label="REALTIME">
-            <p class="font-mono text-xs font-semibold text-champagne">Firebase &amp; LiveKit</p>
-            <p class="text-[11px] text-muted mt-1">Firestore • WebRTC</p>
-          </div>
-          <div class="glass-card rounded-2xl p-4 text-center" data-cursor-label="CLOUD">
-            <p class="font-mono text-xs font-semibold text-ivory">Docker &amp; AWS</p>
-            <p class="text-[11px] text-muted mt-1">CI/CD • Razorpay</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- =================================================================== -->
-    <!-- PAGE 07: SCOPE & CONTACT (#contact)                                 -->
-    <!-- =================================================================== -->
-    <section id="page-contact" class="page-section space-y-10">
-      <div class="max-w-3xl">
-        <span class="font-mono text-[11px] tracking-[0.2em] text-champagne uppercase">07 // PROJECT SCOPE &amp; DIRECT CONTACT</span>
-        <h1 class="font-display font-normal text-4xl sm:text-6xl text-ivory mt-2">Scope &amp; <span class="text-gold-gradient italic">Collaborate</span></h1>
-        <p class="text-sm sm:text-base text-muted mt-3">
-          Configure your target platform, feature complexity, and delivery sprint timeline for an instant scope estimate, or send a direct project brief.
-        </p>
-      </div>
-
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-        <!-- Interactive Project Scope & Sprint Timeline Estimator -->
-        <div class="lg:col-span-6 glass-card rounded-3xl p-6 sm:p-8 space-y-5">
-          <div class="flex items-center justify-between border-b border-white/10 pb-3.5">
-            <h2 class="font-display font-semibold text-2xl text-ivory">Project Scope &amp; Sprint Estimator</h2>
-            <span class="font-mono text-[10px] tracking-widest text-champagne uppercase">DYNAMIC MODEL</span>
-          </div>
-
-          <!-- Platform Type Selector -->
-          <div>
-            <label class="block font-mono text-[10px] tracking-[0.18em] text-muted uppercase mb-2">01. Platform Type</label>
-            <div class="grid grid-cols-3 gap-2">
-              <button type="button" onclick="setScopePlatform('mobile', this)" data-cursor-label="FLUTTER" class="scope-plat-btn py-2.5 px-2 rounded-xl text-xs font-medium btn-gold">Flutter ERP / POS</button>
-              <button type="button" onclick="setScopePlatform('fullstack', this)" data-cursor-label="FULLSTACK" class="scope-plat-btn py-2.5 px-2 rounded-xl text-xs font-medium btn-frosted">Mobile + .NET API</button>
-              <button type="button" onclick="setScopePlatform('web3d', this)" data-cursor-label="WEB/AI" class="scope-plat-btn py-2.5 px-2 rounded-xl text-xs font-medium btn-frosted">React / RAG AI</button>
-            </div>
-          </div>
-
-          <!-- Feature Complexity Toggles -->
-          <div class="space-y-2">
-            <label class="block font-mono text-[10px] tracking-[0.18em] text-muted uppercase">02. Feature Complexity Modules</label>
-
-            <label class="flex items-center justify-between p-3 rounded-2xl bg-white/[0.02] border border-white/10 cursor-pointer hover:border-champagne/40 transition-colors">
-              <span class="text-xs text-ivory">Role-Based Auth (Admin / Staff / User), SQL/Firestore &amp; Dashboards</span>
-              <input type="checkbox" checked onchange="recalcScope()" data-points="25" data-weeks="2" class="scope-mod accent-[#e6c79c] w-4 h-4" />
-            </label>
-
-            <label class="flex items-center justify-between p-3 rounded-2xl bg-white/[0.02] border border-white/10 cursor-pointer hover:border-champagne/40 transition-colors">
-              <span class="text-xs text-ivory">Real-Time WebRTC / LiveKit, Barcode POS or Python RAG Engine</span>
-              <input type="checkbox" onchange="recalcScope()" data-points="35" data-weeks="3" class="scope-mod accent-[#e6c79c] w-4 h-4" />
-            </label>
-
-            <label class="flex items-center justify-between p-3 rounded-2xl bg-white/[0.02] border border-white/10 cursor-pointer hover:border-champagne/40 transition-colors">
-              <span class="text-xs text-ivory">Razorpay Payments, Automated Alerts &amp; CI/CD Cloud Release</span>
-              <input type="checkbox" checked onchange="recalcScope()" data-points="20" data-weeks="1" class="scope-mod accent-[#e6c79c] w-4 h-4" />
-            </label>
-          </div>
-
-          <!-- Delivery Timeline Slider -->
-          <div>
-            <div class="flex justify-between font-mono text-[10px] text-muted uppercase mb-1.5">
-              <span>03. Target Delivery Pace</span>
-              <span id="pace-label" class="text-champagne">STANDARD SPRINT (1.0x)</span>
-            </div>
-            <input type="range" min="1" max="3" step="1" value="2" oninput="setScopePace(this.value)" class="champagne-slider" />
-            <div class="flex justify-between font-mono text-[9px] text-subtle mt-1">
-              <span>FLEXIBLE</span>
-              <span>STANDARD</span>
-              <span>ACCELERATED</span>
-            </div>
-          </div>
-
-          <!-- Dynamic Output Summary -->
-          <div class="p-5 rounded-2xl bg-gradient-to-br from-champagne/15 to-obsidian border border-champagne/35 flex flex-wrap items-center justify-between gap-4">
-            <div>
-              <span class="font-mono text-[10px] tracking-[0.18em] text-champagne uppercase block">ESTIMATED ARCHITECTURE SCOPE</span>
-              <span id="scope-tier-out" class="font-display font-semibold text-2xl sm:text-3xl text-ivory mt-0.5 block">Production Multi-Module</span>
-            </div>
-            <div class="text-right">
-              <span class="font-mono text-[10px] tracking-[0.18em] text-muted uppercase block">ESTIMATED SPRINT TIMELINE</span>
-              <span id="scope-weeks-out" class="font-display font-semibold text-2xl text-champagne mt-0.5 block">6 – 8 Weeks</span>
-            </div>
-          </div>
-
-          <!-- Direct Digital Channels (Strictly Zero Phone Numbers) -->
-          <div class="pt-2 border-t border-white/10 grid grid-cols-2 gap-2.5 text-xs">
-            <a href="mailto:ta5877286@gmail.com" data-cursor-label="EMAIL" class="p-3 rounded-xl bg-white/[0.02] border border-white/10 hover:border-champagne/40 transition-colors">
-              <span class="font-mono text-[9px] text-champagne uppercase block">EMAIL</span>
-              <span class="text-ivory truncate block mt-0.5">ta5877286@gmail.com</span>
-            </a>
-            <a href="https://linkedin.com/in/tariqali2002" target="_blank" rel="noopener noreferrer" data-cursor-label="LINKEDIN" class="p-3 rounded-xl bg-white/[0.02] border border-white/10 hover:border-champagne/40 transition-colors">
-              <span class="font-mono text-[9px] text-champagne uppercase block">LINKEDIN</span>
-              <span class="text-ivory truncate block mt-0.5">/in/tariqali2002</span>
-            </a>
-            <a href="https://github.com/Tariqali2002" target="_blank" rel="noopener noreferrer" data-cursor-label="GITHUB" class="p-3 rounded-xl bg-white/[0.02] border border-white/10 hover:border-champagne/40 transition-colors">
-              <span class="font-mono text-[9px] text-champagne uppercase block">GITHUB</span>
-              <span class="text-ivory truncate block mt-0.5">github.com/Tariqali2002</span>
-            </a>
-            <a href="https://tariqali2002.github.io/tariq-portfolio" target="_blank" rel="noopener noreferrer" data-cursor-label="PORTFOLIO" class="p-3 rounded-xl bg-white/[0.02] border border-white/10 hover:border-champagne/40 transition-colors">
-              <span class="font-mono text-[9px] text-champagne uppercase block">PORTFOLIO</span>
-              <span class="text-ivory truncate block mt-0.5">tariq-portfolio</span>
-            </a>
-          </div>
-        </div>
-
-        <!-- Frosted Glass Inquiry Form & Instant Confirmation State -->
-        <div class="lg:col-span-6 glass-card rounded-3xl p-6 sm:p-8">
-          <form id="contact-brief-form" onsubmit="handleBriefSubmit(event)" class="space-y-4">
-            <div class="flex items-center justify-between border-b border-white/10 pb-3.5">
-              <h2 class="font-display font-semibold text-2xl text-ivory">Initiate Technical Brief</h2>
-              <span class="font-mono text-[10px] text-champagne uppercase">LUCKNOW, UTTAR PRADESH, INDIA</span>
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div>
-                <label class="block font-mono text-[10px] tracking-widest text-muted uppercase mb-1.5">Your Name *</label>
-                <input type="text" id="client-name" required placeholder="Aarav Mehta" class="w-full px-4 py-3 rounded-xl bg-obsidian/80 border border-white/10 text-sm text-ivory focus:outline-none focus:border-champagne" />
-              </div>
-              <div>
-                <label class="block font-mono text-[10px] tracking-widest text-muted uppercase mb-1.5">Work Email *</label>
-                <input type="email" id="client-email" required placeholder="aarav@company.com" class="w-full px-4 py-3 rounded-xl bg-obsidian/80 border border-white/10 text-sm text-ivory focus:outline-none focus:border-champagne" />
-              </div>
-            </div>
-
-            <div>
-              <label class="block font-mono text-[10px] tracking-widest text-muted uppercase mb-1.5">Primary Architecture Stack</label>
-              <select id="client-stack" class="w-full px-4 py-3 rounded-xl bg-obsidian/95 border border-white/10 text-sm text-ivory focus:outline-none focus:border-champagne">
-                <option>Flutter + Firebase Role-Based ERP / POS Mobile App</option>
-                <option>.NET 8 Web API + MS SQL Server + React / Flutter</option>
-                <option>React.js + Python FastAPI Enterprise RAG Knowledge Engine</option>
-                <option>Interactive 3D WebGL / Spatial Web Application</option>
-              </select>
-            </div>
-
-            <div>
-              <label class="block font-mono text-[10px] tracking-widest text-muted uppercase mb-1.5">System Requirements &amp; Goals *</label>
-              <textarea id="client-notes" rows="4" required placeholder="Describe user roles (Admin/Staff/Customer), billing/POS workflows, AI indexing, or target launch window..." class="w-full px-4 py-3 rounded-xl bg-obsidian/80 border border-white/10 text-sm text-ivory focus:outline-none focus:border-champagne"></textarea>
-            </div>
-
-            <button type="submit" data-cursor-label="SEND" class="magnetic-btn w-full py-4 rounded-2xl btn-gold text-xs sm:text-sm tracking-wide flex items-center justify-center gap-2">
-              <span>Transmit Technical Brief</span>
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
-            </button>
-          </form>
-
-          <!-- Instant Confirmation State -->
-          <div id="brief-confirmation" class="hidden py-10 text-center space-y-4">
-            <div class="w-16 h-16 rounded-full bg-champagne/20 border border-champagne mx-auto flex items-center justify-center text-champagne shadow-[0_0_30px_rgba(230,199,156,0.4)]">
-              <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
-            </div>
-            <h3 class="font-display font-semibold text-3xl text-ivory">Technical Brief Logged</h3>
-            <p id="brief-confirmation-msg" class="text-sm text-muted max-w-md mx-auto leading-relaxed">
-              Thank you. Your architecture scope and sprint estimate have been prepared for review. You can also reach out directly at ta5877286@gmail.com.
-            </p>
-            <button onclick="resetBriefForm()" data-cursor-label="RESET" class="px-6 py-2.5 rounded-xl btn-frosted font-mono text-xs tracking-wider text-champagne uppercase">Configure Another Scope</button>
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <!-- Full-Screen Case Study Modal (Page 01 & Page 02) -->
-  <div id="case-study-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 bg-obsidian/90 backdrop-blur-xl overflow-y-auto">
-    <div class="glass-card rounded-3xl max-w-3xl w-full p-5 sm:p-8 relative space-y-5 border-champagne/40 my-auto">
-      <div class="flex items-start justify-between gap-4">
-        <div>
-          <span id="cs-badge" class="font-mono text-[10px] tracking-[0.2em] text-champagne uppercase">FLUTTER • FIREBASE</span>
-          <h3 id="cs-title" class="font-display font-semibold text-2xl sm:text-4xl text-ivory mt-1">System Title</h3>
-        </div>
-        <button onclick="closeProjectModal()" data-cursor-label="CLOSE" class="p-2.5 rounded-xl btn-frosted text-ivory hover:text-champagne shrink-0">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
-        </button>
-      </div>
-
-      <!-- Modal Visual Preview Frame -->
-      <div class="project-media-frame h-48 sm:h-60">
-        <img id="cs-image" src="" alt="Project Visual Preview" class="w-full h-full object-cover" />
-        <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/20 to-transparent"></div>
-      </div>
-
-      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-        <div class="p-3.5 rounded-2xl bg-white/[0.03] border border-white/10">
-          <span class="font-mono text-[9px] text-champagne uppercase block">ARCHITECTURE</span>
-          <span id="cs-arch" class="text-xs font-medium text-ivory mt-0.5 block">Cross-Platform Mobile</span>
-        </div>
-        <div class="p-3.5 rounded-2xl bg-white/[0.03] border border-white/10">
-          <span class="font-mono text-[9px] text-champagne uppercase block">DATA &amp; REAL-TIME</span>
-          <span id="cs-data" class="text-xs font-medium text-ivory mt-0.5 block">Cloud Firestore</span>
-        </div>
-        <div class="p-3.5 rounded-2xl bg-white/[0.03] border border-white/10">
-          <span class="font-mono text-[9px] text-champagne uppercase block">DELIVERY STATUS</span>
-          <span id="cs-status" class="text-xs font-medium text-emerald-400 mt-0.5 block">Production Deployed</span>
-        </div>
-      </div>
 
       <div class="space-y-1.5">
         <span class="font-mono text-[10px] tracking-[0.18em] text-champagne uppercase">SYSTEM OVERVIEW &amp; ENGINEERING HIGHLIGHTS</span>
@@ -1552,7 +1467,7 @@
 
       <div class="flex flex-wrap items-center justify-between gap-4 pt-3 border-t border-white/10">
         <div id="cs-tags" class="flex flex-wrap gap-1.5"></div>
-        <button onclick="closeProjectModal(); navigateRoute('contact');" data-cursor-label="SCOPE" class="px-5 py-2.5 rounded-xl btn-gold text-xs">Build Similar System</button>
+        <button type="button" onclick="closeProjectModal(); navigateRoute('contact');" data-cursor-label="SCOPE" class="px-5 py-2.5 rounded-xl btn-gold text-xs">Build Similar System</button>
       </div>
     </div>
   </div>
@@ -1562,89 +1477,89 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 py-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
       <div>
         <span class="font-display font-semibold text-xl text-ivory">TARIQ <span class="text-champagne italic">ALI</span></span>
-        <p class="font-mono text-[10px] tracking-[0.18em] text-muted uppercase mt-1">LUCKNOW, UTTAR PRADESH, INDIA • ta5877286@gmail.com</p>
+        <p class="font-mono text-[10px] tracking-[0.16em] text-muted uppercase mt-1">INDIRA NAGAR, LUCKNOW, INDIA • ta5877286@gmail.com</p>
       </div>
 
       <div class="flex flex-wrap gap-4 text-xs text-muted">
         <a href="https://linkedin.com/in/tariqali2002" target="_blank" rel="noopener noreferrer" class="hover:text-champagne transition-colors">LinkedIn</a>
         <a href="https://github.com/Tariqali2002" target="_blank" rel="noopener noreferrer" class="hover:text-champagne transition-colors">GitHub</a>
         <a href="https://tariqali2002.github.io/tariq-portfolio" target="_blank" rel="noopener noreferrer" class="hover:text-champagne transition-colors">Portfolio</a>
-        <button data-route="contact" class="route-link hover:text-champagne transition-colors">Scope &amp; Contact</button>
+        <button type="button" data-route="contact" class="route-link hover:text-champagne transition-colors">Quotation &amp; Contact</button>
       </div>
     </div>
   </footer>
 
   <!-- ===================================================================== -->
-  <!-- JAVASCRIPT ENGINE (ES MODULE WITH THREE.JS)                           -->
+  <!-- JAVASCRIPT ENGINE (ES MODULE WITH THREE.JS & RESILIENT ROUTING)        -->
   <!-- ===================================================================== -->
   <script type="module">
     import * as THREE from 'three';
 
-    // =========================================================================
-    // 1. ARCHITECTURAL PRELOADER CURTAIN (00% -> 100%)
-    // =========================================================================
-    function runPreloader() {
-      const counterEl = document.getElementById('preloader-counter');
-      const barEl = document.getElementById('preloader-bar');
-      const curtainEl = document.getElementById('preloader-curtain');
-      let progress = 0;
-
-      const timer = setInterval(() => {
-        progress += Math.floor(Math.random() * 14) + 8;
-        if (progress >= 100) {
-          progress = 100;
-          clearInterval(timer);
-          counterEl.textContent = '100%';
-          barEl.style.width = '100%';
-          setTimeout(() => {
-            curtainEl.classList.add('curtain-up');
-          }, 260);
-        } else {
-          counterEl.textContent = `${String(progress).padStart(2, '0')}%`;
-          barEl.style.width = `${progress}%`;
-        }
-      }, 45);
-    }
-
-    // =========================================================================
-    // 2. 7-PAGE SPA ROUTER WITH URL HASH SYNC
-    // =========================================================================
     const ROUTES = ['home', 'work', 'services', 'lab', 'process', 'about', 'contact'];
     let activeRoute = 'home';
 
+    // Immediate preloader dismissal helper so nothing ever blocks content
+    function hidePreloader() {
+      const curtainEl = document.getElementById('preloader-curtain');
+      if (curtainEl && !curtainEl.classList.contains('curtain-up')) {
+        curtainEl.classList.add('curtain-up');
+      }
+    }
+
+    function runPreloader() {
+      const counterEl = document.getElementById('preloader-counter');
+      const barEl = document.getElementById('preloader-bar');
+      let progress = 0;
+
+      const timer = setInterval(() => {
+        progress += 22;
+        if (progress >= 100) {
+          progress = 100;
+          clearInterval(timer);
+          if (counterEl) counterEl.textContent = '100%';
+          if (barEl) barEl.style.width = '100%';
+          setTimeout(hidePreloader, 140);
+        } else {
+          if (counterEl) counterEl.textContent = `${String(progress).padStart(2, '0')}%`;
+          if (barEl) barEl.style.width = `${progress}%`;
+        }
+      }, 35);
+
+      // Safety fallback in case timers are throttled
+      setTimeout(hidePreloader, 900);
+    }
+
+    // 7-Page SPA Router — Always Renders Active Section Immediately
     window.navigateRoute = function(routeId, pushHash = true) {
       if (!ROUTES.includes(routeId)) routeId = 'home';
 
       ROUTES.forEach(r => {
         const sec = document.getElementById(`page-${r}`);
-        if (sec) sec.classList.remove('active', 'visible');
+        if (sec) {
+          sec.classList.remove('active');
+          sec.style.display = 'none';
+        }
       });
 
       const target = document.getElementById(`page-${routeId}`);
       if (target) {
+        target.style.display = 'block';
+        target.style.opacity = '1';
         target.classList.add('active');
         window.scrollTo({ top: 0, behavior: 'instant' });
-        requestAnimationFrame(() => {
-          requestAnimationFrame(() => {
-            target.classList.add('visible');
-            triggerSectionReveals(target);
-          });
-        });
       }
 
-      // Desktop Nav Active Glowing Pill
       document.querySelectorAll('.nav-pill[data-route]').forEach(pill => {
         const isCurrent = pill.getAttribute('data-route') === routeId;
         if (isCurrent) {
-          pill.classList.add('bg-champagne/15', 'text-champagne', 'border', 'border-champagne/35', 'shadow-[0_0_16px_rgba(230,199,156,0.2)]');
+          pill.classList.add('bg-champagne/15', 'text-champagne', 'border', 'border-champagne/35');
           pill.classList.remove('text-muted');
         } else {
-          pill.classList.remove('bg-champagne/15', 'text-champagne', 'border', 'border-champagne/35', 'shadow-[0_0_16px_rgba(230,199,156,0.2)]');
+          pill.classList.remove('bg-champagne/15', 'text-champagne', 'border', 'border-champagne/35');
           pill.classList.add('text-muted');
         }
       });
 
-      // Mobile Nav Active State
       document.querySelectorAll('.mobile-pill[data-route]').forEach(pill => {
         if (pill.classList.contains('btn-gold')) return;
         const isCurrent = pill.getAttribute('data-route') === routeId;
@@ -1657,51 +1572,48 @@
         }
       });
 
-      // Close Mobile Drawer
-      document.getElementById('mobile-nav-drawer').classList.add('hidden');
-      document.getElementById('icon-hamburger').classList.remove('hidden');
-      document.getElementById('icon-close').classList.add('hidden');
+      const drawer = document.getElementById('mobile-nav-drawer');
+      if (drawer) drawer.classList.add('hidden');
+      document.getElementById('icon-hamburger')?.classList.remove('hidden');
+      document.getElementById('icon-close')?.classList.add('hidden');
 
       activeRoute = routeId;
-      if (pushHash) history.replaceState(null, '', `#${routeId}`);
+      if (pushHash) {
+        try {
+          history.replaceState(null, '', `#${routeId}`);
+        } catch (_) {
+          window.location.hash = `#${routeId}`;
+        }
+      }
 
       if (routeId === 'home' && window.resizeHeroWebGL) window.resizeHeroWebGL();
       if (routeId === 'lab' && window.resizeLabWebGL) window.resizeLabWebGL();
     };
 
-    document.querySelectorAll('[data-route]').forEach(el => {
-      el.addEventListener('click', (e) => {
+    document.addEventListener('click', (e) => {
+      const routeEl = e.target.closest('[data-route]');
+      if (routeEl) {
         e.preventDefault();
-        window.navigateRoute(el.getAttribute('data-route'));
-      });
+        window.navigateRoute(routeEl.getAttribute('data-route'));
+      }
     });
 
-    document.getElementById('mobile-menu-btn').addEventListener('click', () => {
-      document.getElementById('mobile-nav-drawer').classList.toggle('hidden');
-      document.getElementById('icon-hamburger').classList.toggle('hidden');
-      document.getElementById('icon-close').classList.toggle('hidden');
+    window.addEventListener('hashchange', () => {
+      const h = window.location.hash.replace('#', '');
+      if (ROUTES.includes(h)) {
+        window.navigateRoute(h, false);
+      }
     });
 
-    // =========================================================================
-    // 3. INTERSECTION OBSERVER REVEAL ANIMATIONS
-    // =========================================================================
-    const revealObserver = new IntersectionObserver((entries) => {
-      entries.forEach((entry, idx) => {
-        if (entry.isIntersecting) {
-          setTimeout(() => {
-            entry.target.classList.add('in-view');
-          }, idx * 60);
-        }
-      });
-    }, { threshold: 0.1 });
+    document.getElementById('mobile-menu-btn')?.addEventListener('click', () => {
+      const drawer = document.getElementById('mobile-nav-drawer');
+      if (!drawer) return;
+      drawer.classList.toggle('hidden');
+      document.getElementById('icon-hamburger')?.classList.toggle('hidden');
+      document.getElementById('icon-close')?.classList.toggle('hidden');
+    });
 
-    function triggerSectionReveals(container = document) {
-      container.querySelectorAll('.reveal-up').forEach(el => revealObserver.observe(el));
-    }
-
-    // =========================================================================
-    // 4. MULTI-MODE CUSTOM MAGNETIC CURSOR & STARDUST TRAIL
-    // =========================================================================
+    // Multi-Mode Custom Magnetic Cursor & Stardust Trail
     const CURSOR_MODES = ['MAGNETIC', 'SPOTLIGHT', 'MINIMAL'];
     let modeIndex = 0;
 
@@ -1715,38 +1627,46 @@
     let ringPosX = ptrX;
     let ringPosY = ptrY;
 
-    document.getElementById('cursor-mode-toggle').addEventListener('click', () => {
+    document.getElementById('cursor-mode-toggle')?.addEventListener('click', () => {
       modeIndex = (modeIndex + 1) % CURSOR_MODES.length;
       const mode = CURSOR_MODES[modeIndex];
-      document.getElementById('cursor-mode-label').textContent = `CURSOR: ${mode}`;
+      const lbl = document.getElementById('cursor-mode-label');
+      if (lbl) lbl.textContent = `CURSOR: ${mode}`;
 
       if (mode === 'MAGNETIC') {
-        cursorRing.style.opacity = '1';
-        cursorDot.style.opacity = '1';
-        cursorSpotlight.style.opacity = '0';
+        if (cursorRing) cursorRing.style.opacity = '1';
+        if (cursorDot) cursorDot.style.opacity = '1';
+        if (cursorSpotlight) cursorSpotlight.style.opacity = '0';
       } else if (mode === 'SPOTLIGHT') {
-        cursorRing.style.opacity = '0.35';
-        cursorDot.style.opacity = '1';
-        cursorSpotlight.style.opacity = '1';
+        if (cursorRing) cursorRing.style.opacity = '0.35';
+        if (cursorDot) cursorDot.style.opacity = '1';
+        if (cursorSpotlight) cursorSpotlight.style.opacity = '1';
       } else {
-        cursorRing.style.opacity = '0';
-        cursorDot.style.opacity = '1';
-        cursorSpotlight.style.opacity = '0';
+        if (cursorRing) cursorRing.style.opacity = '0';
+        if (cursorDot) cursorDot.style.opacity = '1';
+        if (cursorSpotlight) cursorSpotlight.style.opacity = '0';
       }
     });
 
     const stardust = [];
+    let parallaxMouse = { x: 0, y: 0 };
+
     window.addEventListener('mousemove', (e) => {
       ptrX = e.clientX;
       ptrY = e.clientY;
+      parallaxMouse.x = (e.clientX / window.innerWidth - 0.5) * 0.35;
+      parallaxMouse.y = (e.clientY / window.innerHeight - 0.5) * 0.25;
 
-      cursorDot.style.left = `${ptrX}px`;
-      cursorDot.style.top = `${ptrY}px`;
-      cursorSpotlight.style.left = `${ptrX}px`;
-      cursorSpotlight.style.top = `${ptrY}px`;
+      if (cursorDot) {
+        cursorDot.style.left = `${ptrX}px`;
+        cursorDot.style.top = `${ptrY}px`;
+      }
+      if (cursorSpotlight) {
+        cursorSpotlight.style.left = `${ptrX}px`;
+        cursorSpotlight.style.top = `${ptrY}px`;
+      }
 
-      // Golden stardust particle trail in MAGNETIC mode
-      if (CURSOR_MODES[modeIndex] === 'MAGNETIC' && stardust.length < 55 && Math.random() > 0.35) {
+      if (CURSOR_MODES[modeIndex] === 'MAGNETIC' && stardust.length < 45 && Math.random() > 0.4) {
         stardust.push({
           x: ptrX + (Math.random() - 0.5) * 6,
           y: ptrY + (Math.random() - 0.5) * 6,
@@ -1757,14 +1677,13 @@
         });
       }
 
-      // Contextual label morphing
       const target = e.target.closest('[data-cursor-label]');
-      if (target && CURSOR_MODES[modeIndex] === 'MAGNETIC') {
+      if (target && CURSOR_MODES[modeIndex] === 'MAGNETIC' && cursorRing && cursorLabel) {
         cursorRing.classList.add('morphed');
         cursorLabel.textContent = target.getAttribute('data-cursor-label');
         cursorLabel.classList.remove('opacity-0');
         cursorLabel.classList.add('opacity-100');
-      } else {
+      } else if (cursorRing && cursorLabel) {
         cursorRing.classList.remove('morphed');
         cursorLabel.classList.remove('opacity-100');
         cursorLabel.classList.add('opacity-0');
@@ -1781,7 +1700,7 @@
           const rect = btn.getBoundingClientRect();
           const dx = e.clientX - (rect.left + rect.width / 2);
           const dy = e.clientY - (rect.top + rect.height / 2);
-          btn.style.transform = `translate(${(dx * 0.28).toFixed(1)}px, ${(dy * 0.28).toFixed(1)}px)`;
+          btn.style.transform = `translate(${(dx * 0.25).toFixed(1)}px, ${(dy * 0.25).toFixed(1)}px)`;
         });
 
         btn.addEventListener('mouseleave', () => {
@@ -1802,8 +1721,8 @@
           card.style.setProperty('--mouse-x', `${localX}px`);
           card.style.setProperty('--mouse-y', `${localY}px`);
 
-          const rotX = ((localY - rect.height / 2) / (rect.height / 2)) * -4.5;
-          const rotY = ((localX - rect.width / 2) / (rect.width / 2)) * 4.5;
+          const rotX = ((localY - rect.height / 2) / (rect.height / 2)) * -4;
+          const rotY = ((localX - rect.width / 2) / (rect.width / 2)) * 4;
           card.style.transform = `perspective(1000px) rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg)`;
         });
 
@@ -1814,226 +1733,209 @@
     }
 
     const starCanvas = document.getElementById('stardust-canvas');
-    const starCtx = starCanvas.getContext('2d');
+    const starCtx = starCanvas?.getContext('2d');
     function resizeStarCanvas() {
+      if (!starCanvas) return;
       starCanvas.width = window.innerWidth;
       starCanvas.height = window.innerHeight;
     }
     resizeStarCanvas();
     window.addEventListener('resize', resizeStarCanvas);
 
-    // =========================================================================
-    // 5. THREE.JS SCENE A (HERO ARCHITECTURAL-NODE CORE) & SCENE B (3D LAB)
-    // =========================================================================
+    // Three.js Scenes (Wrapped in try/catch for safe fallback on any device)
     let heroScene, heroCamera, heroRenderer, heroCoreGroup, heroOuterRing, heroInnerRing, heroDust;
     let isHeroOrbiting = false, lastHeroPtr = { x: 0, y: 0 };
     let heroRotTarget = { x: 0.22, y: 0.4 };
-    let parallaxMouse = { x: 0, y: 0 };
-
-    window.addEventListener('mousemove', (e) => {
-      parallaxMouse.x = (e.clientX / window.innerWidth - 0.5) * 0.35;
-      parallaxMouse.y = (e.clientY / window.innerHeight - 0.5) * 0.25;
-    });
 
     function initHeroWebGL() {
-      const wrap = document.getElementById('hero-canvas-wrap');
-      const canvas = document.getElementById('hero-webgl-canvas');
-      if (!wrap || !canvas) return;
+      try {
+        const wrap = document.getElementById('hero-canvas-wrap');
+        const canvas = document.getElementById('hero-webgl-canvas');
+        if (!wrap || !canvas || !wrap.clientWidth || !wrap.clientHeight) return;
 
-      heroScene = new THREE.Scene();
-      heroCamera = new THREE.PerspectiveCamera(42, wrap.clientWidth / wrap.clientHeight, 0.1, 100);
-      heroCamera.position.set(0, 0.4, 6.2);
+        heroScene = new THREE.Scene();
+        heroCamera = new THREE.PerspectiveCamera(42, wrap.clientWidth / wrap.clientHeight, 0.1, 100);
+        heroCamera.position.set(0, 0.4, 6.2);
 
-      heroRenderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
-      heroRenderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-      heroRenderer.setSize(wrap.clientWidth, wrap.clientHeight);
-      heroRenderer.toneMapping = THREE.ACESFilmicToneMapping;
-      heroRenderer.toneMappingExposure = 1.15;
-
-      heroScene.add(new THREE.AmbientLight(0x22201d, 1.4));
-      const keyLight = new THREE.PointLight(0xffe4bc, 3.2, 22);
-      keyLight.position.set(2.5, 3, 3.5);
-      heroScene.add(keyLight);
-
-      const rimLight = new THREE.DirectionalLight(0xe6c79c, 1.8);
-      rimLight.position.set(-4, 2, -3);
-      heroScene.add(rimLight);
-
-      heroCoreGroup = new THREE.Group();
-      heroScene.add(heroCoreGroup);
-
-      // Glowing Solar Eclipse Halo
-      const eclipseHalo = new THREE.Mesh(
-        new THREE.TorusGeometry(2.05, 0.025, 24, 140),
-        new THREE.MeshBasicMaterial({ color: 0xe6c79c, transparent: true, opacity: 0.75 })
-      );
-      eclipseHalo.position.set(0, 0.1, -1.1);
-      heroScene.add(eclipseHalo);
-
-      // Sculptural Architectural Node Core
-      const goldMat = new THREE.MeshStandardMaterial({
-        color: 0xe6c79c,
-        roughness: 0.22,
-        metalness: 0.9
-      });
-      const obsidianMat = new THREE.MeshStandardMaterial({
-        color: 0x111118,
-        roughness: 0.25,
-        metalness: 0.8
-      });
-
-      const coreIcosa = new THREE.Mesh(new THREE.IcosahedronGeometry(0.92, 1), obsidianMat);
-      heroCoreGroup.add(coreIcosa);
-
-      const coreWire = new THREE.Mesh(
-        new THREE.IcosahedronGeometry(0.96, 1),
-        new THREE.MeshBasicMaterial({ color: 0xe6c79c, wireframe: true, transparent: true, opacity: 0.45 })
-      );
-      heroCoreGroup.add(coreWire);
-
-      // Multi-Axis Orbital Rings
-      heroOuterRing = new THREE.Mesh(new THREE.TorusGeometry(1.62, 0.028, 24, 120), goldMat);
-      heroOuterRing.rotation.x = Math.PI / 3;
-      heroCoreGroup.add(heroOuterRing);
-
-      heroInnerRing = new THREE.Mesh(new THREE.TorusGeometry(1.32, 0.022, 24, 120), goldMat);
-      heroInnerRing.rotation.y = Math.PI / 4;
-      heroCoreGroup.add(heroInnerRing);
-
-      // Satellite Architectural Nodes
-      const nodeGeo = new THREE.OctahedronGeometry(0.11, 0);
-      for (let i = 0; i < 6; i++) {
-        const angle = (i / 6) * Math.PI * 2;
-        const node = new THREE.Mesh(nodeGeo, goldMat);
-        node.position.set(Math.cos(angle) * 1.62, Math.sin(angle) * 1.62, 0);
-        heroOuterRing.add(node);
-      }
-
-      // Reflective Obsidian Ground Grid
-      const gridHelper = new THREE.GridHelper(10, 24, 0xe6c79c, 0x1b1b24);
-      gridHelper.position.y = -1.75;
-      gridHelper.material.transparent = true;
-      gridHelper.material.opacity = 0.22;
-      heroScene.add(gridHelper);
-
-      // 190 Drifting Golden Dust Motes
-      const dustGeo = new THREE.BufferGeometry();
-      const dustPos = new Float32Array(190 * 3);
-      for (let i = 0; i < 190 * 3; i++) {
-        dustPos[i] = (Math.random() - 0.5) * 7.2;
-      }
-      dustGeo.setAttribute('position', new THREE.BufferAttribute(dustPos, 3));
-      heroDust = new THREE.Points(
-        dustGeo,
-        new THREE.PointsMaterial({ color: 0xe6c79c, size: 0.032, transparent: true, opacity: 0.65 })
-      );
-      heroScene.add(heroDust);
-
-      // Drag-to-Orbit Events
-      wrap.addEventListener('mousedown', (e) => {
-        isHeroOrbiting = true;
-        lastHeroPtr = { x: e.clientX, y: e.clientY };
-      });
-      window.addEventListener('mouseup', () => { isHeroOrbiting = false; });
-      window.addEventListener('mousemove', (e) => {
-        if (!isHeroOrbiting) return;
-        heroRotTarget.y += (e.clientX - lastHeroPtr.x) * 0.009;
-        heroRotTarget.x = Math.max(-0.7, Math.min(0.7, heroRotTarget.x + (e.clientY - lastHeroPtr.y) * 0.007));
-        lastHeroPtr = { x: e.clientX, y: e.clientY };
-      });
-
-      wrap.addEventListener('touchstart', (e) => {
-        if (e.touches.length === 1) {
-          isHeroOrbiting = true;
-          lastHeroPtr = { x: e.touches[0].clientX, y: e.touches[0].clientY };
-        }
-      }, { passive: true });
-      wrap.addEventListener('touchmove', (e) => {
-        if (!isHeroOrbiting || e.touches.length !== 1) return;
-        heroRotTarget.y += (e.touches[0].clientX - lastHeroPtr.x) * 0.01;
-        heroRotTarget.x = Math.max(-0.7, Math.min(0.7, heroRotTarget.x + (e.touches[0].clientY - lastHeroPtr.y) * 0.008));
-        lastHeroPtr = { x: e.touches[0].clientX, y: e.touches[0].clientY };
-      }, { passive: true });
-      wrap.addEventListener('touchend', () => { isHeroOrbiting = false; });
-
-      window.resizeHeroWebGL = () => {
-        if (!wrap.clientWidth || !wrap.clientHeight) return;
-        heroCamera.aspect = wrap.clientWidth / wrap.clientHeight;
-        heroCamera.updateProjectionMatrix();
+        heroRenderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+        heroRenderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
         heroRenderer.setSize(wrap.clientWidth, wrap.clientHeight);
-      };
-      window.addEventListener('resize', window.resizeHeroWebGL);
+        heroRenderer.toneMapping = THREE.ACESFilmicToneMapping;
+        heroRenderer.toneMappingExposure = 1.15;
+
+        heroScene.add(new THREE.AmbientLight(0x22201d, 1.4));
+        const keyLight = new THREE.PointLight(0xffe4bc, 3.2, 22);
+        keyLight.position.set(2.5, 3, 3.5);
+        heroScene.add(keyLight);
+
+        const rimLight = new THREE.DirectionalLight(0xe6c79c, 1.8);
+        rimLight.position.set(-4, 2, -3);
+        heroScene.add(rimLight);
+
+        heroCoreGroup = new THREE.Group();
+        heroScene.add(heroCoreGroup);
+
+        const eclipseHalo = new THREE.Mesh(
+          new THREE.TorusGeometry(2.05, 0.025, 24, 140),
+          new THREE.MeshBasicMaterial({ color: 0xe6c79c, transparent: true, opacity: 0.75 })
+        );
+        eclipseHalo.position.set(0, 0.1, -1.1);
+        heroScene.add(eclipseHalo);
+
+        const goldMat = new THREE.MeshStandardMaterial({ color: 0xe6c79c, roughness: 0.22, metalness: 0.9 });
+        const obsidianMat = new THREE.MeshStandardMaterial({ color: 0x111118, roughness: 0.25, metalness: 0.8 });
+
+        heroCoreGroup.add(new THREE.Mesh(new THREE.IcosahedronGeometry(0.92, 1), obsidianMat));
+        heroCoreGroup.add(new THREE.Mesh(
+          new THREE.IcosahedronGeometry(0.96, 1),
+          new THREE.MeshBasicMaterial({ color: 0xe6c79c, wireframe: true, transparent: true, opacity: 0.45 })
+        ));
+
+        heroOuterRing = new THREE.Mesh(new THREE.TorusGeometry(1.62, 0.028, 24, 120), goldMat);
+        heroOuterRing.rotation.x = Math.PI / 3;
+        heroCoreGroup.add(heroOuterRing);
+
+        heroInnerRing = new THREE.Mesh(new THREE.TorusGeometry(1.32, 0.022, 24, 120), goldMat);
+        heroInnerRing.rotation.y = Math.PI / 4;
+        heroCoreGroup.add(heroInnerRing);
+
+        const nodeGeo = new THREE.OctahedronGeometry(0.11, 0);
+        for (let i = 0; i < 6; i++) {
+          const angle = (i / 6) * Math.PI * 2;
+          const node = new THREE.Mesh(nodeGeo, goldMat);
+          node.position.set(Math.cos(angle) * 1.62, Math.sin(angle) * 1.62, 0);
+          heroOuterRing.add(node);
+        }
+
+        const gridHelper = new THREE.GridHelper(10, 24, 0xe6c79c, 0x1b1b24);
+        gridHelper.position.y = -1.75;
+        gridHelper.material.transparent = true;
+        gridHelper.material.opacity = 0.22;
+        heroScene.add(gridHelper);
+
+        const dustGeo = new THREE.BufferGeometry();
+        const dustPos = new Float32Array(180 * 3);
+        for (let i = 0; i < 180 * 3; i++) dustPos[i] = (Math.random() - 0.5) * 7.2;
+        dustGeo.setAttribute('position', new THREE.BufferAttribute(dustPos, 3));
+        heroDust = new THREE.Points(
+          dustGeo,
+          new THREE.PointsMaterial({ color: 0xe6c79c, size: 0.032, transparent: true, opacity: 0.65 })
+        );
+        heroScene.add(heroDust);
+
+        wrap.addEventListener('mousedown', (e) => {
+          isHeroOrbiting = true;
+          lastHeroPtr = { x: e.clientX, y: e.clientY };
+        });
+        window.addEventListener('mouseup', () => { isHeroOrbiting = false; });
+        window.addEventListener('mousemove', (e) => {
+          if (!isHeroOrbiting) return;
+          heroRotTarget.y += (e.clientX - lastHeroPtr.x) * 0.009;
+          heroRotTarget.x = Math.max(-0.7, Math.min(0.7, heroRotTarget.x + (e.clientY - lastHeroPtr.y) * 0.007));
+          lastHeroPtr = { x: e.clientX, y: e.clientY };
+        });
+
+        wrap.addEventListener('touchstart', (e) => {
+          if (e.touches.length === 1) {
+            isHeroOrbiting = true;
+            lastHeroPtr = { x: e.touches[0].clientX, y: e.touches[0].clientY };
+          }
+        }, { passive: true });
+        wrap.addEventListener('touchmove', (e) => {
+          if (!isHeroOrbiting || e.touches.length !== 1) return;
+          heroRotTarget.y += (e.touches[0].clientX - lastHeroPtr.x) * 0.01;
+          heroRotTarget.x = Math.max(-0.7, Math.min(0.7, heroRotTarget.x + (e.touches[0].clientY - lastHeroPtr.y) * 0.008));
+          lastHeroPtr = { x: e.touches[0].clientX, y: e.touches[0].clientY };
+        }, { passive: true });
+        wrap.addEventListener('touchend', () => { isHeroOrbiting = false; });
+
+        window.resizeHeroWebGL = () => {
+          if (!heroCamera || !heroRenderer || !wrap.clientWidth || !wrap.clientHeight) return;
+          heroCamera.aspect = wrap.clientWidth / wrap.clientHeight;
+          heroCamera.updateProjectionMatrix();
+          heroRenderer.setSize(wrap.clientWidth, wrap.clientHeight);
+        };
+        window.addEventListener('resize', window.resizeHeroWebGL);
+      } catch (_) {
+        // Fallback cleanly if WebGL context unavailable
+      }
     }
 
-    // Scene B: Page 04 Interactive 3D & Glass Lab
     let labScene, labCamera, labRenderer, labCoreMesh, labRingsGroup, labGrid, labAmbient, labPoint;
     let isLabOrbiting = false, lastLabPtr = { x: 0, y: 0 };
     let labState = { glow: true, rings: true, grid: true, blur: 22, opacity: 4 };
 
     function initLabWebGL() {
-      const wrap = document.getElementById('lab-canvas-wrap');
-      const canvas = document.getElementById('lab-webgl-canvas');
-      if (!wrap || !canvas) return;
+      try {
+        const wrap = document.getElementById('lab-canvas-wrap');
+        const canvas = document.getElementById('lab-webgl-canvas');
+        if (!wrap || !canvas) return;
 
-      labScene = new THREE.Scene();
-      labCamera = new THREE.PerspectiveCamera(44, wrap.clientWidth / wrap.clientHeight, 0.1, 100);
-      labCamera.position.set(0, 0.3, 5.8);
+        const w = wrap.clientWidth || 640;
+        const h = wrap.clientHeight || 420;
 
-      labRenderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
-      labRenderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-      labRenderer.setSize(wrap.clientWidth, wrap.clientHeight);
-      labRenderer.toneMapping = THREE.ACESFilmicToneMapping;
+        labScene = new THREE.Scene();
+        labCamera = new THREE.PerspectiveCamera(44, w / h, 0.1, 100);
+        labCamera.position.set(0, 0.3, 5.8);
 
-      labAmbient = new THREE.AmbientLight(0x24201b, 1.5);
-      labScene.add(labAmbient);
+        labRenderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+        labRenderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+        labRenderer.setSize(w, h);
+        labRenderer.toneMapping = THREE.ACESFilmicToneMapping;
 
-      labPoint = new THREE.PointLight(0xffe4bc, 3.0, 22);
-      labPoint.position.set(2.5, 3, 4);
-      labScene.add(labPoint);
+        labAmbient = new THREE.AmbientLight(0x24201b, 1.5);
+        labScene.add(labAmbient);
 
-      const coreMat = new THREE.MeshStandardMaterial({
-        color: 0xe6c79c,
-        emissive: 0xc59b63,
-        emissiveIntensity: 0.35,
-        roughness: 0.2,
-        metalness: 0.9
-      });
-      labCoreMesh = new THREE.Mesh(new THREE.OctahedronGeometry(1.1, 1), coreMat);
-      labScene.add(labCoreMesh);
+        labPoint = new THREE.PointLight(0xffe4bc, 3.0, 22);
+        labPoint.position.set(2.5, 3, 4);
+        labScene.add(labPoint);
 
-      labRingsGroup = new THREE.Group();
-      const r1 = new THREE.Mesh(new THREE.TorusGeometry(1.75, 0.03, 24, 120), coreMat);
-      r1.rotation.x = Math.PI / 2.6;
-      const r2 = new THREE.Mesh(new THREE.TorusGeometry(1.48, 0.022, 24, 120), coreMat);
-      r2.rotation.y = Math.PI / 3;
-      labRingsGroup.add(r1, r2);
-      labScene.add(labRingsGroup);
+        const coreMat = new THREE.MeshStandardMaterial({
+          color: 0xe6c79c,
+          emissive: 0xc59b63,
+          emissiveIntensity: 0.35,
+          roughness: 0.2,
+          metalness: 0.9
+        });
+        labCoreMesh = new THREE.Mesh(new THREE.OctahedronGeometry(1.1, 1), coreMat);
+        labScene.add(labCoreMesh);
 
-      labGrid = new THREE.GridHelper(10, 22, 0xe6c79c, 0x1a1a22);
-      labGrid.position.y = -1.65;
-      labGrid.material.transparent = true;
-      labGrid.material.opacity = 0.25;
-      labScene.add(labGrid);
+        labRingsGroup = new THREE.Group();
+        const r1 = new THREE.Mesh(new THREE.TorusGeometry(1.75, 0.03, 24, 120), coreMat);
+        r1.rotation.x = Math.PI / 2.6;
+        const r2 = new THREE.Mesh(new THREE.TorusGeometry(1.48, 0.022, 24, 120), coreMat);
+        r2.rotation.y = Math.PI / 3;
+        labRingsGroup.add(r1, r2);
+        labScene.add(labRingsGroup);
 
-      wrap.addEventListener('mousedown', (e) => {
-        isLabOrbiting = true;
-        lastLabPtr = { x: e.clientX, y: e.clientY };
-      });
-      window.addEventListener('mouseup', () => { isLabOrbiting = false; });
-      window.addEventListener('mousemove', (e) => {
-        if (!isLabOrbiting || !labCoreMesh) return;
-        labCoreMesh.rotation.y += (e.clientX - lastLabPtr.x) * 0.01;
-        labCoreMesh.rotation.x += (e.clientY - lastLabPtr.y) * 0.008;
-        lastLabPtr = { x: e.clientX, y: e.clientY };
-      });
+        labGrid = new THREE.GridHelper(10, 22, 0xe6c79c, 0x1a1a22);
+        labGrid.position.y = -1.65;
+        labGrid.material.transparent = true;
+        labGrid.material.opacity = 0.25;
+        labScene.add(labGrid);
 
-      window.resizeLabWebGL = () => {
-        if (!wrap.clientWidth || !wrap.clientHeight) return;
-        labCamera.aspect = wrap.clientWidth / wrap.clientHeight;
-        labCamera.updateProjectionMatrix();
-        labRenderer.setSize(wrap.clientWidth, wrap.clientHeight);
-      };
-      window.addEventListener('resize', window.resizeLabWebGL);
+        wrap.addEventListener('mousedown', (e) => {
+          isLabOrbiting = true;
+          lastLabPtr = { x: e.clientX, y: e.clientY };
+        });
+        window.addEventListener('mouseup', () => { isLabOrbiting = false; });
+        window.addEventListener('mousemove', (e) => {
+          if (!isLabOrbiting || !labCoreMesh) return;
+          labCoreMesh.rotation.y += (e.clientX - lastLabPtr.x) * 0.01;
+          labCoreMesh.rotation.x += (e.clientY - lastLabPtr.y) * 0.008;
+          lastLabPtr = { x: e.clientX, y: e.clientY };
+        });
+
+        window.resizeLabWebGL = () => {
+          if (!labCamera || !labRenderer || !wrap.clientWidth || !wrap.clientHeight) return;
+          labCamera.aspect = wrap.clientWidth / wrap.clientHeight;
+          labCamera.updateProjectionMatrix();
+          labRenderer.setSize(wrap.clientWidth, wrap.clientHeight);
+        };
+        window.addEventListener('resize', window.resizeLabWebGL);
+      } catch (_) {
+        // Fallback cleanly if WebGL context unavailable
+      }
     }
 
     window.setLabAtmosphere = function(preset, btnEl) {
@@ -2046,19 +1948,19 @@
         btnEl.classList.add('btn-gold');
       }
 
-      if (!labAmbient || !labPoint) return;
+      const labelEl = document.getElementById('lab-active-preset');
       if (preset === 'daylight') {
-        labAmbient.intensity = 2.6;
-        labPoint.color.setHex(0xffffff);
-        document.getElementById('lab-active-preset').textContent = 'ATMOSPHERE: DAYLIGHT';
+        if (labAmbient) labAmbient.intensity = 2.6;
+        if (labPoint) labPoint.color.setHex(0xffffff);
+        if (labelEl) labelEl.textContent = 'ATMOSPHERE: DAYLIGHT';
       } else if (preset === 'sunset') {
-        labAmbient.intensity = 1.8;
-        labPoint.color.setHex(0xfbbf24);
-        document.getElementById('lab-active-preset').textContent = 'ATMOSPHERE: GOLDEN SUNSET';
+        if (labAmbient) labAmbient.intensity = 1.8;
+        if (labPoint) labPoint.color.setHex(0xfbbf24);
+        if (labelEl) labelEl.textContent = 'ATMOSPHERE: GOLDEN SUNSET';
       } else {
-        labAmbient.intensity = 1.5;
-        labPoint.color.setHex(0xffe4bc);
-        document.getElementById('lab-active-preset').textContent = 'ATMOSPHERE: MIDNIGHT ECLIPSE';
+        if (labAmbient) labAmbient.intensity = 1.5;
+        if (labPoint) labPoint.color.setHex(0xffe4bc);
+        if (labelEl) labelEl.textContent = 'ATMOSPHERE: MIDNIGHT ECLIPSE';
       }
     };
 
@@ -2072,46 +1974,53 @@
         btnEl.classList.add('btn-gold');
       }
 
+      const tagEl = document.getElementById('lab-finish-tag');
       if (!labCoreMesh) return;
       const mat = labCoreMesh.material;
       if (finish === 'gold') {
         mat.color.setHex(0xe6c79c);
         mat.metalness = 0.9;
         mat.roughness = 0.2;
-        document.getElementById('lab-finish-tag').textContent = 'FINISH: BRUSHED GOLD';
+        if (tagEl) tagEl.textContent = 'FINISH: BRUSHED GOLD';
       } else if (finish === 'basalt') {
         mat.color.setHex(0x16161f);
         mat.metalness = 0.78;
         mat.roughness = 0.3;
-        document.getElementById('lab-finish-tag').textContent = 'FINISH: OBSIDIAN BASALT';
+        if (tagEl) tagEl.textContent = 'FINISH: OBSIDIAN BASALT';
       } else {
         mat.color.setHex(0xf5f3ef);
         mat.metalness = 0.25;
         mat.roughness = 0.15;
-        document.getElementById('lab-finish-tag').textContent = 'FINISH: FROSTED QUARTZ';
+        if (tagEl) tagEl.textContent = 'FINISH: FROSTED QUARTZ';
       }
     };
 
     window.toggleLabFeature = function(feat) {
       labState[feat] = !labState[feat];
-      if (feat === 'glow' && labCoreMesh) {
-        labCoreMesh.material.emissiveIntensity = labState.glow ? 0.35 : 0.0;
+      if (feat === 'glow') {
+        if (labCoreMesh) labCoreMesh.material.emissiveIntensity = labState.glow ? 0.35 : 0.0;
         const btn = document.getElementById('btn-toggle-glow');
-        btn.textContent = `CORE GLOW: ${labState.glow ? 'ON' : 'OFF'}`;
-        btn.classList.toggle('btn-gold', labState.glow);
-        btn.classList.toggle('btn-frosted', !labState.glow);
-      } else if (feat === 'rings' && labRingsGroup) {
-        labRingsGroup.visible = labState.rings;
+        if (btn) {
+          btn.textContent = `CORE GLOW: ${labState.glow ? 'ON' : 'OFF'}`;
+          btn.classList.toggle('btn-gold', labState.glow);
+          btn.classList.toggle('btn-frosted', !labState.glow);
+        }
+      } else if (feat === 'rings') {
+        if (labRingsGroup) labRingsGroup.visible = labState.rings;
         const btn = document.getElementById('btn-toggle-rings');
-        btn.textContent = `RINGS: ${labState.rings ? 'ON' : 'OFF'}`;
-        btn.classList.toggle('btn-gold', labState.rings);
-        btn.classList.toggle('btn-frosted', !labState.rings);
-      } else if (feat === 'grid' && labGrid) {
-        labGrid.visible = labState.grid;
+        if (btn) {
+          btn.textContent = `RINGS: ${labState.rings ? 'ON' : 'OFF'}`;
+          btn.classList.toggle('btn-gold', labState.rings);
+          btn.classList.toggle('btn-frosted', !labState.rings);
+        }
+      } else if (feat === 'grid') {
+        if (labGrid) labGrid.visible = labState.grid;
         const btn = document.getElementById('btn-toggle-grid');
-        btn.textContent = `GRID: ${labState.grid ? 'ON' : 'OFF'}`;
-        btn.classList.toggle('btn-gold', labState.grid);
-        btn.classList.toggle('btn-frosted', !labState.grid);
+        if (btn) {
+          btn.textContent = `GRID: ${labState.grid ? 'ON' : 'OFF'}`;
+          btn.classList.toggle('btn-gold', labState.grid);
+          btn.classList.toggle('btn-frosted', !labState.grid);
+        }
       }
     };
 
@@ -2119,20 +2028,23 @@
       const card = document.getElementById('live-glass-card');
       if (prop === 'blur') {
         labState.blur = val;
-        document.getElementById('blur-val-display').textContent = `${val}px`;
-        card.style.backdropFilter = `blur(${val}px) saturate(140%)`;
-        card.style.webkitBackdropFilter = `blur(${val}px) saturate(140%)`;
+        const disp = document.getElementById('blur-val-display');
+        if (disp) disp.textContent = `${val}px`;
+        if (card) {
+          card.style.backdropFilter = `blur(${val}px) saturate(140%)`;
+          card.style.webkitBackdropFilter = `blur(${val}px) saturate(140%)`;
+        }
       } else if (prop === 'opacity') {
         labState.opacity = val;
-        document.getElementById('opacity-val-display').textContent = `${val}%`;
-        card.style.background = `rgba(255, 255, 255, ${(val / 100).toFixed(2)})`;
+        const disp = document.getElementById('opacity-val-display');
+        if (disp) disp.textContent = `${val}%`;
+        if (card) card.style.background = `rgba(255, 255, 255, ${(val / 100).toFixed(2)})`;
       }
-      document.getElementById('lab-metrics-tag').textContent = `BLUR: ${labState.blur}PX • ${labState.opacity}%`;
+      const mTag = document.getElementById('lab-metrics-tag');
+      if (mTag) mTag.textContent = `BLUR: ${labState.blur}PX • ${labState.opacity}%`;
     };
 
-    // =========================================================================
-    // 6. PAGE 02: ALL 7 PRODUCTION SYSTEMS + CURATED VISUALS & MODAL
-    // =========================================================================
+    // All 7 Production Systems Data & Modal
     let currentCurrency = 'INR';
 
     const PROJECTS_DATA = [
@@ -2293,9 +2205,7 @@
                 <span class="absolute top-3 left-3 px-2.5 py-1 rounded-lg glass-pill font-mono text-[9px] tracking-[0.15em] text-champagne uppercase">${proj.badge}</span>
                 <span class="absolute top-3 right-3 px-2.5 py-1 rounded-lg glass-pill font-mono text-[10px] text-ivory">0${idx + 1}</span>
               </div>
-              <div class="flex flex-wrap items-baseline justify-between gap-2">
-                <h3 class="font-display font-semibold text-2xl sm:text-3xl text-ivory group-hover:text-champagne transition-colors">${proj.title}</h3>
-              </div>
+              <h3 class="font-display font-semibold text-2xl sm:text-3xl text-ivory group-hover:text-champagne transition-colors">${proj.title}</h3>
               <div class="flex flex-wrap items-center justify-between gap-2 mt-1">
                 <p class="font-mono text-[10px] text-muted uppercase tracking-wider">${proj.arch}</p>
                 <span class="font-mono text-[10px] text-champagne font-semibold">${priceDisplay} • ${proj.timeline}</span>
@@ -2330,11 +2240,13 @@
       document.getElementById('cs-badge').textContent = p.badge;
       document.getElementById('cs-title').textContent = p.title;
       const imgEl = document.getElementById('cs-image');
-      imgEl.src = p.image;
-      imgEl.onerror = function() {
-        this.onerror = null;
-        this.src = p.fallback;
-      };
+      if (imgEl) {
+        imgEl.src = p.image;
+        imgEl.onerror = function() {
+          this.onerror = null;
+          this.src = p.fallback;
+        };
+      }
       document.getElementById('cs-arch').textContent = p.arch;
       document.getElementById('cs-data').textContent = p.timeline;
       document.getElementById('cs-status').textContent = currentCurrency === 'INR' ? p.priceInr : p.priceUsd;
@@ -2347,19 +2259,21 @@
         .join('');
 
       const modal = document.getElementById('case-study-modal');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
+      if (modal) {
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      }
     };
 
     window.closeProjectModal = function() {
       const modal = document.getElementById('case-study-modal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
+      if (modal) {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
     };
 
-    // =========================================================================
-    // 7. CURRENCY SWITCHER (INR / USD) & INTERACTIVE QUOTATION BUILDER
-    // =========================================================================
+    // Currency Switcher & Interactive Quotation Builder
     const QUOTE_PRESETS = {
       static_landing: {
         label: '1-Page Landing Website',
@@ -2431,7 +2345,8 @@
 
     window.toggleCurrency = function() {
       currentCurrency = currentCurrency === 'INR' ? 'USD' : 'INR';
-      document.getElementById('currency-label').textContent = currentCurrency === 'INR' ? '₹ INR' : '$ USD';
+      const cLbl = document.getElementById('currency-label');
+      if (cLbl) cLbl.textContent = currentCurrency === 'INR' ? '₹ INR' : '$ USD';
       const srvBadge = document.getElementById('services-currency-badge');
       if (srvBadge) srvBadge.textContent = currentCurrency === 'INR' ? '₹ INR (Indian Market)' : '$ USD (Global Market)';
       const qtBadge = document.getElementById('quote-currency-badge');
@@ -2450,15 +2365,11 @@
       const preset = QUOTE_PRESETS[presetKey];
       if (!preset) return;
 
-      // Auto-uncheck enterprise add-ons when picking a simple static site so quotes stay realistic
       if (preset.isStatic) {
         document.querySelectorAll('.quote-addon').forEach(cb => { cb.checked = false; });
       }
-
       const stackSel = document.getElementById('client-stack');
-      if (stackSel && preset.stackOption) {
-        stackSel.value = preset.stackOption;
-      }
+      if (stackSel && preset.stackOption) stackSel.value = preset.stackOption;
 
       window.navigateRoute('contact');
       window.recalcQuote();
@@ -2494,7 +2405,8 @@
         3: { mult: 1.2, label: 'PRIORITY RUSH (+20%)' }
       };
       quotePaceMultiplier = map[step].mult;
-      document.getElementById('pace-label').textContent = map[step].label;
+      const pLbl = document.getElementById('pace-label');
+      if (pLbl) pLbl.textContent = map[step].label;
       window.recalcQuote();
     };
 
@@ -2527,22 +2439,27 @@
         ? `${minDays} – ${maxDays} Days`
         : `${Math.max(2, Math.round(minDays / 7))} – ${Math.max(3, Math.round(maxDays / 7))} Weeks`;
 
-      document.getElementById('quote-price-out').textContent = priceStr;
-      document.getElementById('quote-timeline-out').textContent = timelineStr;
-      document.getElementById('quote-milestone-out').textContent = preset.isStatic
-        ? 'Milestones: 50% Advance • 50% On Final Go-Live (2 Revisions Included)'
-        : 'Milestones: 30% Advance • 40% Core Demo • 30% Final Handover';
+      const pOut = document.getElementById('quote-price-out');
+      const tOut = document.getElementById('quote-timeline-out');
+      const mOut = document.getElementById('quote-milestone-out');
+      if (pOut) pOut.textContent = priceStr;
+      if (tOut) tOut.textContent = timelineStr;
+      if (mOut) {
+        mOut.textContent = preset.isStatic
+          ? 'Milestones: 50% Advance • 50% On Final Go-Live (2 Revisions Included)'
+          : 'Milestones: 30% Advance • 40% Core Demo • 30% Final Handover';
+      }
     };
 
     window.copyFormattedQuote = function() {
       const preset = QUOTE_PRESETS[activeQuotePresetKey] || QUOTE_PRESETS.mobile_mvp;
-      const priceStr = document.getElementById('quote-price-out').textContent;
-      const timelineStr = document.getElementById('quote-timeline-out').textContent;
-      const milestoneStr = document.getElementById('quote-milestone-out').textContent;
+      const priceStr = document.getElementById('quote-price-out')?.textContent || '';
+      const timelineStr = document.getElementById('quote-timeline-out')?.textContent || '';
+      const milestoneStr = document.getElementById('quote-milestone-out')?.textContent || '';
 
       const text = [
         `PROJECT QUOTATION ESTIMATE — TARIQ ALI`,
-        `Role: Full-Stack Mobile & Software Developer (Lucknow, India)`,
+        `Role: Full-Stack Mobile & Software Developer (Indira Nagar, Lucknow, India)`,
         `Solution: ${preset.label}`,
         `Estimated Investment: ${priceStr}`,
         `Estimated Timeline: ${timelineStr}`,
@@ -2560,72 +2477,74 @@
       try {
         document.execCommand('copy');
         const btn = document.getElementById('copy-quote-btn');
-        btn.textContent = 'Copied to Clipboard ✓';
-        setTimeout(() => { btn.textContent = 'Copy Quote Summary'; }, 2200);
-      } catch (err) {
-        // Fallback if copy blocked
+        if (btn) {
+          btn.textContent = 'Copied to Clipboard ✓';
+          setTimeout(() => { btn.textContent = 'Copy Quote Summary'; }, 2200);
+        }
+      } catch (_) {
+        // Safe fallback
       }
       document.body.removeChild(ta);
     };
 
     window.handleBriefSubmit = function(e) {
       e.preventDefault();
-      const name = document.getElementById('client-name').value.trim();
-      const stack = document.getElementById('client-stack').value;
-      const priceStr = document.getElementById('quote-price-out').textContent;
-      const timelineStr = document.getElementById('quote-timeline-out').textContent;
+      const name = document.getElementById('client-name')?.value.trim() || 'there';
+      const stack = document.getElementById('client-stack')?.value || 'Custom Project';
+      const priceStr = document.getElementById('quote-price-out')?.textContent || '';
+      const timelineStr = document.getElementById('quote-timeline-out')?.textContent || '';
 
-      document.getElementById('contact-brief-form').classList.add('hidden');
+      document.getElementById('contact-brief-form')?.classList.add('hidden');
       const conf = document.getElementById('brief-confirmation');
-      conf.classList.remove('hidden');
-      document.getElementById('brief-confirmation-msg').textContent =
-        `Thank you, ${name}. Your quotation estimate (${priceStr} • ${timelineStr}) for "${stack}" is logged. For direct scheduling, email ta5877286@gmail.com.`;
+      if (conf) conf.classList.remove('hidden');
+      const msg = document.getElementById('brief-confirmation-msg');
+      if (msg) {
+        msg.textContent = `Thank you, ${name}. Your quotation estimate (${priceStr} • ${timelineStr}) for "${stack}" is logged. For direct scheduling, email ta5877286@gmail.com.`;
+      }
     };
 
     window.resetBriefForm = function() {
-      document.getElementById('contact-brief-form').reset();
-      document.getElementById('contact-brief-form').classList.remove('hidden');
-      document.getElementById('brief-confirmation').classList.add('hidden');
+      document.getElementById('contact-brief-form')?.reset();
+      document.getElementById('contact-brief-form')?.classList.remove('hidden');
+      document.getElementById('brief-confirmation')?.classList.add('hidden');
     };
 
-    // =========================================================================
-    // 8. MASTER ANIMATION LOOP (PAUSES OFF-SCREEN WEBGL FOR 60FPS PERFORMANCE)
-    // =========================================================================
+    // Master Animation Loop
     let simTime = 0;
     function masterLoop() {
       simTime += 0.015;
 
-      // Smooth Cursor Spring Lerp & Golden Stardust Trail
       ringPosX += (ptrX - ringPosX) * 0.14;
       ringPosY += (ptrY - ringPosY) * 0.14;
-      cursorRing.style.left = `${ringPosX}px`;
-      cursorRing.style.top = `${ringPosY}px`;
-
-      starCtx.clearRect(0, 0, starCanvas.width, starCanvas.height);
-      for (let i = stardust.length - 1; i >= 0; i--) {
-        const s = stardust[i];
-        s.x += s.vx;
-        s.y += s.vy;
-        s.a -= 0.022;
-        if (s.a <= 0) {
-          stardust.splice(i, 1);
-          continue;
-        }
-        starCtx.beginPath();
-        starCtx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
-        starCtx.fillStyle = `rgba(230, 199, 156, ${s.a})`;
-        starCtx.fill();
+      if (cursorRing) {
+        cursorRing.style.left = `${ringPosX}px`;
+        cursorRing.style.top = `${ringPosY}px`;
       }
 
-      // Render Scene A only when Home route is active
-      if (activeRoute === 'home' && heroCoreGroup && heroRenderer && heroScene && heroCamera) {
-        if (!isHeroOrbiting) {
-          heroRotTarget.y += 0.003;
+      if (starCtx && starCanvas) {
+        starCtx.clearRect(0, 0, starCanvas.width, starCanvas.height);
+        for (let i = stardust.length - 1; i >= 0; i--) {
+          const s = stardust[i];
+          s.x += s.vx;
+          s.y += s.vy;
+          s.a -= 0.022;
+          if (s.a <= 0) {
+            stardust.splice(i, 1);
+            continue;
+          }
+          starCtx.beginPath();
+          starCtx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+          starCtx.fillStyle = `rgba(230, 199, 156, ${s.a})`;
+          starCtx.fill();
         }
+      }
+
+      if (activeRoute === 'home' && heroCoreGroup && heroRenderer && heroScene && heroCamera) {
+        if (!isHeroOrbiting) heroRotTarget.y += 0.003;
         heroCoreGroup.rotation.y += (heroRotTarget.y - heroCoreGroup.rotation.y) * 0.07;
         heroCoreGroup.rotation.x += (heroRotTarget.x - heroCoreGroup.rotation.x) * 0.07;
-        heroOuterRing.rotation.z += 0.005;
-        heroInnerRing.rotation.x -= 0.006;
+        if (heroOuterRing) heroOuterRing.rotation.z += 0.005;
+        if (heroInnerRing) heroInnerRing.rotation.x -= 0.006;
 
         heroCamera.position.x += (parallaxMouse.x - heroCamera.position.x) * 0.05;
         heroCamera.position.y += (0.4 - parallaxMouse.y - heroCamera.position.y) * 0.05;
@@ -2635,11 +2554,8 @@
         heroRenderer.render(heroScene, heroCamera);
       }
 
-      // Render Scene B only when 3D Lab route is active
       if (activeRoute === 'lab' && labCoreMesh && labRenderer && labScene && labCamera) {
-        if (!isLabOrbiting) {
-          labCoreMesh.rotation.y += 0.006;
-        }
+        if (!isLabOrbiting) labCoreMesh.rotation.y += 0.006;
         if (labRingsGroup) {
           labRingsGroup.rotation.z += 0.005;
           labRingsGroup.rotation.y -= 0.004;
@@ -2650,10 +2566,7 @@
       requestAnimationFrame(masterLoop);
     }
 
-    // =========================================================================
-    // 9. WINDOW ONLOAD BOOTSTRAP
-    // =========================================================================
-    window.onload = function() {
+    function bootstrapPortfolio() {
       runPreloader();
       initHeroWebGL();
       initLabWebGL();
@@ -2661,15 +2574,22 @@
       window.recalcQuote();
       bindMagneticButtons();
       bindGlassCards();
-      triggerSectionReveals();
 
       const initialHash = window.location.hash.replace('#', '');
-      if (ROUTES.includes(initialHash) && initialHash !== 'home') {
+      if (ROUTES.includes(initialHash)) {
         window.navigateRoute(initialHash, false);
+      } else {
+        window.navigateRoute('home', false);
       }
 
       masterLoop();
-    };
+    }
+
+    if (document.readyState === 'complete') {
+      bootstrapPortfolio();
+    } else {
+      window.addEventListener('load', bootstrapPortfolio, { once: true });
+    }
   </script>
 </body>
 </html>
